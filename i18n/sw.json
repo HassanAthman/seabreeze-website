@@ -1143,7 +1143,6 @@
  "Send us your router number": "Tutumie namba ya router yako",
  "Send us the router's Airtel number so your renewal reminders start. Renew every month on M-Pesa <b>Paybill 4129691</b> with that router number as the account.": "Tutumie namba ya Airtel ya router ili vikumbusho vyako vya kulipia vianze. Lipia kila mwezi kwa M-Pesa <b>Paybill 4129691</b> ukitumia namba hiyo ya router kama akaunti.",
  "<b>Have these ready:</b> your original national ID or passport, KES 2,999 or 3,999 on M-Pesa, and directions to your place. Often done the same day if you start early.": "<b>Kuwa na hivi tayari:</b> kitambulisho chako halisi au pasipoti, KES 2,999 au 3,999 kwenye M-Pesa, na maelekezo ya kufika kwako. Mara nyingi inakamilika siku hiyo hiyo ukianza mapema.",
- "KES 2,999 to start": "KES 2,999 kuanza",
  "On 15 Mbps: your first month (KES 1,999) plus the KES 1,000 connection fee. On 30 Mbps it is KES 3,999. Pay on Paybill 4129691 with your name as the account.": "Kwa 15 Mbps: mwezi wako wa kwanza (KES 1,999) pamoja na ada ya kuunganisha KES 1,000. Kwa 30 Mbps ni KES 3,999. Lipa kwa Paybill 4129691 ukitumia jina lako kama akaunti.",
  "How to pay": "Jinsi ya kulipa",
  "After we confirm your details, pay <b>Paybill 4129691</b>, account: <b>your name</b>, amount: <b>KES 2,999</b> (15 Mbps) or <b>KES 3,999</b> (30 Mbps) for 30 days. We pay Airtel for you and tell you when it is done. Your M-Pesa message is your receipt.": "Baada ya kuthibitisha maelezo yako, lipa <b>Paybill 4129691</b>, akaunti: <b>jina lako</b>, kiasi: <b>KES 2,999</b> (15 Mbps) au <b>KES 3,999</b> (30 Mbps) kwa siku 30. Tunailipa Airtel kwa niaba yako na kukujulisha ikikamilika. Ujumbe wako wa M-Pesa ndio risiti yako.",
@@ -1228,5 +1227,18 @@
  "ACCOUNTS": "ACCOUNTS",
  "<b translate=\"no\">STATUS</b>": "<b translate=\"no\">STATUS</b>",
  "<b translate=\"no\">ACCOUNTS</b>": "<b translate=\"no\">ACCOUNTS</b>",
- "<b translate=\"no\">CALL ME</b>": "<b translate=\"no\">CALL ME</b>"
+ "<b translate=\"no\">CALL ME</b>": "<b translate=\"no\">CALL ME</b>",
+ "Step-by-step M-Pesa payment on Paybill 4129691, with your account number and amount.": "Hatua za kulipa kwa M-Pesa Paybill 4129691, pamoja na namba ya akaunti yako na kiasi.",
+ "Paid but no internet: we check your payment and our team contacts you.": "Umelipa lakini hakuna internet: tunaangalia malipo yako na timu yetu inawasiliana nawe.",
+ "Your Airtel 5G status, expiry date and last payment. Sent only to the phone registered on the line.": "Hali ya Airtel 5G yako, tarehe ya kuisha na malipo ya mwisho. Inatumwa tu kwa simu iliyosajiliwa kwenye line.",
+ "All packages and prices, with our Paybill number.": "Vifurushi vyote na bei, pamoja na namba yetu ya Paybill.",
+ "How to change your WiFi name and password.": "Jinsi ya kubadilisha jina na nenosiri la WiFi.",
+ "<b translate=\"no\">1 / RENEW</b>": "<b translate=\"no\">1 / RENEW</b>",
+ "<b translate=\"no\">3 / NEW</b>": "<b translate=\"no\">3 / NEW</b>",
+ "<b translate=\"no\">4 / STATUS</b>": "<b translate=\"no\">4 / STATUS</b>",
+ "<b translate=\"no\">5 / PRICE</b>": "<b translate=\"no\">5 / PRICE</b>",
+ "<b translate=\"no\">6 / WIFI</b>": "<b translate=\"no\">6 / WIFI</b>",
+ "<b translate=\"no\">7 / CALL ME</b>": "<b translate=\"no\">7 / CALL ME</b>",
+ "<b translate=\"no\">2</b>": "<b translate=\"no\">2</b>",
+ "CALL ME": "CALL ME"
 }
