@@ -77,23 +77,22 @@ def sms(msgs, who="CBriz Data"):
 
 SMS_NO = "0734 782 203"
 # (word, what you get) for the SMS auto-answer on 0734 782 203
+# (number, word, what you get): the one numbered menu of the SMS auto-answer on
+# 0734 782 203 (Hassan 28 Nov: few options, no duplicates). Old words still work.
 SMS_WORDS = [
-    ("STATUS", "Your Airtel 5G status and expiry date. Sent only to the phone registered on the line. EXPIRY works too."),
-    ("ACCOUNTS", "Every 5G account linked to your phone, with its status."),
-    ("PAID", "Whether we got your payment. You can also send the M-Pesa code."),
-    ("RENEW", "How to pay on Paybill 4129691."),
-    ("PRICE", "All packages and prices."),
-    ("NEW", "How to get Airtel 5G at home: pay KES 2,999 (15 Mbps) or 3,999 (30 Mbps) on Paybill 4129691 with your name as the account, we pay Airtel and Airtel sends the installer. Or send MPYA."),
-    ("MDOGO", "How Lipa Mdogo Mdogo works."),
-    ("WIFI", "A link to change your WiFi name and password."),
-    ("CALL ME", "Our team calls you back."),
-    ("AGENT", "A person from our team gets back to you."),
-    ("STOP", "Stop offers and reminders. Send START to turn them back on."),
+    ("1", "RENEW", "Step-by-step M-Pesa payment on Paybill 4129691, with your account number and amount."),
+    ("2", "", "Paid but no internet: we check your payment and our team contacts you."),
+    ("3", "NEW", "How to get Airtel 5G at home: pay KES 2,999 (15 Mbps) or 3,999 (30 Mbps) on Paybill 4129691 with your name as the account, we pay Airtel and Airtel sends the installer. Or send MPYA."),
+    ("4", "STATUS", "Your Airtel 5G status, expiry date and last payment. Sent only to the phone registered on the line."),
+    ("5", "PRICE", "All packages and prices, with our Paybill number."),
+    ("6", "WIFI", "How to change your WiFi name and password."),
+    ("7", "CALL ME", "Our team calls you back."),
+    ("", "STOP", "Stop offers and reminders. Send START to turn them back on."),
 ]
 
 def sms_band():
     """'Instant answers by SMS' card: help centre home and Contact page."""
-    chips = "".join(f'<span translate="no">{w}</span>' for w, _ in SMS_WORDS[:6])
+    chips = "".join(f'<span translate="no">{w}</span>' for w in [w for _, w, _ in SMS_WORDS if w][:6])
     return f'''<div class="sms-band">
       <div class="sb-ic">{icon("msg")}</div>
       <div class="sb-txt">
@@ -460,7 +459,7 @@ def guide(slug):
             lis.append(f'<li class="gs"><div class="gs-txt"><span class="gs-n">{i}</span><div><h3>{act}</h3>{d}</div></div><div class="gs-vis">{vis}</div></li>')
         parts.append(f'<ol class="gsteps{" gsteps-ico" if all(s[2].startswith("<div class=\"st-ico") for s in g["steps"]) else ""}">{"".join(lis)}</ol>')
     if g.get("words"):
-        rows = "".join(f'<tr><td><b translate="no">{w}</b></td><td>{d}</td></tr>' for w, d in SMS_WORDS)
+        rows = "".join(f'<tr><td><b translate="no">{" / ".join(x for x in (n, w) if x)}</b></td><td>{d}</td></tr>' for n, w, d in SMS_WORDS)
         parts.append(f'<div class="qa"><h3>Words you can send</h3><table class="ptable kwtable"><tr><th>Send</th><th>You get</th></tr>{rows}</table>'
                      '<p class="qa-note">You can also write a full question, like "when does my internet end?"</p></div>')
     if g.get("qa"):

@@ -1145,7 +1145,6 @@
  "Send us your router number": "Mandaci il numero del router",
  "Send us the router's Airtel number so your renewal reminders start. Renew every month on M-Pesa <b>Paybill 4129691</b> with that router number as the account.": "Mandaci il numero Airtel del router così partono i promemoria di rinnovo. Rinnova ogni mese con M-Pesa <b>Paybill 4129691</b> usando quel numero del router come conto.",
  "<b>Have these ready:</b> your original national ID or passport, KES 2,999 or 3,999 on M-Pesa, and directions to your place. Often done the same day if you start early.": "<b>Tieni pronti:</b> il documento d'identità o passaporto originale, KES 2,999 o 3,999 su M-Pesa e le indicazioni per arrivare da te. Spesso si fa in giornata se inizi presto.",
- "KES 2,999 to start": "KES 2,999 per iniziare",
  "On 15 Mbps: your first month (KES 1,999) plus the KES 1,000 connection fee. On 30 Mbps it is KES 3,999. Pay on Paybill 4129691 with your name as the account.": "Con 15 Mbps: il primo mese (KES 1,999) più la tariffa di attivazione di KES 1,000. Con 30 Mbps sono KES 3,999. Paga con Paybill 4129691 usando il tuo nome come conto.",
  "How to pay": "Come pagare",
  "After we confirm your details, pay <b>Paybill 4129691</b>, account: <b>your name</b>, amount: <b>KES 2,999</b> (15 Mbps) or <b>KES 3,999</b> (30 Mbps) for 30 days. We pay Airtel for you and tell you when it is done. Your M-Pesa message is your receipt.": "Dopo che abbiamo confermato i tuoi dati, paga <b>Paybill 4129691</b>, conto: <b>il tuo nome</b>, importo: <b>KES 2,999</b> (15 Mbps) o <b>KES 3,999</b> (30 Mbps) per 30 giorni. Paghiamo Airtel per te e ti avvisiamo quando è fatto. Il messaggio M-Pesa è la tua ricevuta.",
@@ -1230,5 +1229,18 @@
  "ACCOUNTS": "ACCOUNTS",
  "<b translate=\"no\">STATUS</b>": "<b translate=\"no\">STATUS</b>",
  "<b translate=\"no\">ACCOUNTS</b>": "<b translate=\"no\">ACCOUNTS</b>",
- "<b translate=\"no\">CALL ME</b>": "<b translate=\"no\">CALL ME</b>"
+ "<b translate=\"no\">CALL ME</b>": "<b translate=\"no\">CALL ME</b>",
+ "Step-by-step M-Pesa payment on Paybill 4129691, with your account number and amount.": "Pagamento M-Pesa passo per passo sul Paybill 4129691, con il tuo numero di conto e l'importo.",
+ "Paid but no internet: we check your payment and our team contacts you.": "Hai pagato ma niente internet: controlliamo il pagamento e il nostro team ti contatta.",
+ "Your Airtel 5G status, expiry date and last payment. Sent only to the phone registered on the line.": "Stato del tuo Airtel 5G, data di scadenza e ultimo pagamento. Inviato solo al telefono registrato sulla linea.",
+ "All packages and prices, with our Paybill number.": "Tutti i pacchetti e i prezzi, con il nostro numero Paybill.",
+ "How to change your WiFi name and password.": "Come cambiare nome e password del WiFi.",
+ "<b translate=\"no\">1 / RENEW</b>": "<b translate=\"no\">1 / RENEW</b>",
+ "<b translate=\"no\">3 / NEW</b>": "<b translate=\"no\">3 / NEW</b>",
+ "<b translate=\"no\">4 / STATUS</b>": "<b translate=\"no\">4 / STATUS</b>",
+ "<b translate=\"no\">5 / PRICE</b>": "<b translate=\"no\">5 / PRICE</b>",
+ "<b translate=\"no\">6 / WIFI</b>": "<b translate=\"no\">6 / WIFI</b>",
+ "<b translate=\"no\">7 / CALL ME</b>": "<b translate=\"no\">7 / CALL ME</b>",
+ "<b translate=\"no\">2</b>": "<b translate=\"no\">2</b>",
+ "CALL ME": "CALL ME"
 }
