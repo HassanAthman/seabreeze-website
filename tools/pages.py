@@ -36,7 +36,7 @@ FOOT_COLS = [
               ("/support/paid-no-internet/", "Paid but no internet"), ("/support/check-expiry/", "Check your expiry date"),
               ("/update-details/", "Update your details"), ("/sms/", "SMS reminders: join or stop"), ("/#faq", "Common questions")]),
     ("Company", [("/about/", "About us"), ("/about/#services", "Our services"), ("/internet-tv/", "Internet TV"), ("/coverage/", "Coverage areas"),
-                 ("/contact/", "Contact us"), ("/contact/#float", "Airtel Money float"), ("/we-are-hiring/", "We are hiring")]),
+                 ("/contact/", "Contact us"), ("/contact/#float", "Airtel Money float"), ("/we-are-hiring/", "We are hiring"), ("/privacy/", "Privacy"), ("/terms/", "Terms and Airtel disclaimer")]),
 ]
 
 def nav_html(path):
@@ -52,7 +52,9 @@ def footer_html():
     cols = "".join(f'<nav class="fcol" aria-label="{h}"><b>{h}</b>' + "".join(f'<a href="{u}">{t}</a>' for u, t in links) + "</nav>"
                    for h, links in FOOT_COLS)
     return ('<!--foot--><div>Head office: Malindi, Kilifi County. Agents across the Coast, Nairobi, the Rift Valley and western Kenya.</div>\n'
-            f'    <div class="fcols">{cols}</div><!--/foot-->')
+            f'    <div class="fcols">{cols}</div>\n'
+            '    <p class="f-legal">Airtel 5G products and services are provided by Airtel Kenya. Airtel terms and conditions apply. '
+            'Seabreeze Data Ventures Ltd is an authorised Airtel partner. <a href="/terms/">Terms</a></p><!--/foot-->')
 
 def coverage_html():
     """Homepage: one tidy 'find your area' picker instead of a wall of town names."""
@@ -187,7 +189,7 @@ def county_page(slug, tpl):
     return head + body + foot
 
 def sitemap():
-    urls = ["/", "/get-airtel-5g/", "/renew-airtel-5g/", "/lipa-mdogo-mdogo/", "/sms/", "/contact/", "/we-are-hiring/", "/update-details/", "/support/", "/about/", "/coverage/", "/privacy/", "/internet-tv/"] + [f"/support/{s}/" for s in SUPPORT_SLUGS] + [f"/airtel-5g/{s}/" for _g, ss in GROUPS for s in ss]
+    urls = ["/", "/get-airtel-5g/", "/renew-airtel-5g/", "/lipa-mdogo-mdogo/", "/sms/", "/contact/", "/we-are-hiring/", "/update-details/", "/support/", "/about/", "/coverage/", "/privacy/", "/terms/", "/internet-tv/"] + [f"/support/{s}/" for s in SUPPORT_SLUGS] + [f"/airtel-5g/{s}/" for _g, ss in GROUPS for s in ss]
     langs = [p.name for p in PUB.iterdir() if p.is_dir() and p.name in ("sw", "it")]
     translated = []
     for lang in langs:
