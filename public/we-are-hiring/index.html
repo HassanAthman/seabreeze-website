@@ -35,7 +35,7 @@
     <a class="brand" href="/" aria-label="Seabreeze 5G home"><!--art:brand--><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--sea)"/><path d="M20 35a12 12 0 0 1 24 0z" fill="var(--sun)"/><path d="M14 24a22 22 0 0 1 36 0" stroke="var(--bg)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/><path d="M6 42c6.5-5 13-5 19.5 0s13 5 19.5 0 13-5 13-5" stroke="var(--bg)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10 51c5.5-4 11-4 16.5 0s11 4 16.5 0 11-4 11-4" stroke="var(--bg)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/></svg>
       <span>Seabreeze <b class="g5">5G</b></span><!--/art:brand--></a>
     <nav class="links" id="mainnav" aria-label="Main">
-      <a href="/#renew">Renew</a><a href="/get-airtel-5g/">Get 5G</a><a href="/lipa-mdogo-mdogo/">Lipa Mdogo Mdogo</a><a href="/internet-tv/">Internet TV</a><a href="/support/">Support</a><a class="nav-sms" href="/sms/">SMS alerts</a><a href="/about/">About us</a><a href="/contact/">Contact</a>
+      <a href="/#renew">Renew</a><a href="/get-airtel-5g/">Get 5G</a><a href="/lipa-mdogo-mdogo/">Lipa Mdogo Mdogo</a><a href="/internet-tv/">Internet TV</a><a href="/support/">Support</a><a class="nav-sms" href="/sms/">SMS alerts</a><a href="/about/">About us</a><a href="/contact/">Contact</a><a href="/we-are-hiring/#apply">Become an agent</a>
     </nav>
     <nav class="lang" aria-label="Language"><a href="/we-are-hiring/" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/sw/we-are-hiring/" hreflang="sw" lang="sw" title="Kiswahili">SW</a><a href="/it/we-are-hiring/" hreflang="it" lang="it" title="Italiano">IT</a></nav>
     <a class="btn btn-sun btn-sm" href="/#renew">Renew now</a>
@@ -51,10 +51,10 @@
       <h1 style="margin-top:12px">We are <em>hiring</em></h1>
       <p class="lead">Airtel 5G sales agents for Seabreeze, and Airtel SIM card sales agents for our sister company Outspan Communication, an official Airtel franchise partner in the same office. Work in your own area, with leads from our website.</p>
       <div class="ctas">
-        <a class="btn btn-sun" href="mailto:manager@seabreezedata.co.ke?subject=Application%3A%20%5Brole%5D%20-%20%5Byour%20town%5D&body=Name%3A%0APhone%3A%0ATown%20and%20county%3A%0ARole%3A%20SIM%20card%20sales%20/%205G%20sales%0ASales%20experience%3A%0A">Apply by email</a>
+        <a class="btn btn-sun" href="#apply">Apply in one minute</a>
         <a class="btn btn-ghost" href="#roles">See the roles</a>
       </div>
-      <p class="note">Applications go to <a href="mailto:manager@seabreezedata.co.ke">manager@seabreezedata.co.ke</a></p>
+      <p class="note">Earn commission on every new Airtel 5G client you bring, and every time they renew.</p>
     </div>
     <div class="ct-card">
       <h2>Open positions</h2>
@@ -79,15 +79,50 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="ct-grid">
+      <div><h3>What you get</h3>
+        <ul><li>Commission on every new Airtel 5G client you bring</li><li>Commission again every time your clients renew through our Paybill</li><li>A free agent app on your phone to track your clients and earnings</li><li>Leads from our website in your area</li></ul></div>
       <div><h3>Who we are looking for</h3>
         <ul><li>Kenyan ID</li><li>A phone with WhatsApp</li><li>You live in one of <a href="/#coverage">our coverage counties</a></li><li>Good with people and keen to sell</li></ul></div>
-      <div><h3>How to apply</h3>
-        <p>Email <a href="mailto:manager@seabreezedata.co.ke">manager@seabreezedata.co.ke</a> with your name, phone number, town and county, the role you want and any sales experience.</p>
-        <p><a class="btn btn-sun" href="mailto:manager@seabreezedata.co.ke?subject=Application%3A%20%5Brole%5D%20-%20%5Byour%20town%5D&body=Name%3A%0APhone%3A%0ATown%20and%20county%3A%0ARole%3A%20SIM%20card%20sales%20/%205G%20sales%0ASales%20experience%3A%0A">Apply by email</a></p></div>
     </div>
   </div>
 </section>
+<section id="apply" style="padding-top:0">
+  <div class="wrap" style="max-width:640px">
+    <div class="eyebrow">Apply</div>
+    <h2 style="margin-top:8px">Become a sales agent</h2>
+    <p>Fill this in and our team will call you within 2 working days.</p>
+    <form class="lead" id="agForm" novalidate>
+      <label for="a-name">Your full name<input id="a-name" name="name" autocomplete="name" required maxlength="80"></label>
+      <label for="a-phone">Phone number<input id="a-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 0712 345 678" required><span class="hint">We call you on this number. It is also your login for the agent app.</span></label>
+      <label for="a-county">County<input id="a-county" name="county" required maxlength="60" placeholder="e.g. Kilifi"></label>
+      <label for="a-town">Town or area<input id="a-town" name="town" required maxlength="80" placeholder="e.g. Malindi"></label>
+      <label for="a-role">Role<select id="a-role" name="role"><option value="5G">Airtel 5G sales agent</option><option value="SIM">Airtel SIM card sales agent (Outspan Communication)</option><option value="BOTH">Both</option></select></label>
+      <label for="a-exp">Sales experience (optional)<input id="a-exp" name="experience" maxlength="300" placeholder="e.g. 2 years selling Airtel lines"></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn btn-sun" type="submit">Send my application</button>
+      <p id="agMsg" role="status" aria-live="polite" style="margin:0;font-weight:600"></p>
+    </form>
+    <p class="hint" style="margin-top:16px">Prefer email? Write to <a href="mailto:manager@seabreezedata.co.ke">manager@seabreezedata.co.ke</a> with your name, phone number, town and county, the role you want and any sales experience.</p>
+  </div>
+</section>
 </main>
+<script>
+(function(){
+  var f=document.getElementById('agForm'), msg=document.getElementById('agMsg');
+  var lang=(document.documentElement.lang||'en').slice(0,2);
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var b={name:f.name.value.trim(),phone:f.phone.value.trim(),county:f.county.value.trim(),town:f.town.value.trim(),role:f.role.value,experience:f.experience.value.trim(),lang:lang,website:f.website.value};
+    if(!b.name){f.name.focus();}else if(!b.phone){f.phone.focus();}else if(!b.county){f.county.focus();}else if(!b.town){f.town.focus();}
+    var btn=f.querySelector('button');btn.disabled=true;msg.textContent='…';
+    fetch('/api/agent-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})
+    .then(function(res){return res.json().catch(function(){return {};}).then(function(j){return {ok:res.ok,j:j};});})
+    .then(function(x){if(x.ok){msg.textContent=x.j.message;f.reset();}else{msg.textContent=x.j.error||'WhatsApp 0734 782 203';}})
+    .catch(function(){msg.textContent='WhatsApp 0734 782 203';})
+    .finally(function(){btn.disabled=false;});
+  });
+})();
+</script>
 <!--help--><section class="hc-contact" id="contact-us">
   <div class="wrap">
     <h2>Still need help?</h2>

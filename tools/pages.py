@@ -24,7 +24,8 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
 
 NAV = [("/#renew", "Renew"), ("/get-airtel-5g/", "Get 5G"), ("/lipa-mdogo-mdogo/", "Lipa Mdogo Mdogo"),
-       ("/internet-tv/", "Internet TV"), ("/support/", "Support"), ("/sms/", "SMS alerts"), ("/about/", "About us"), ("/contact/", "Contact")]
+       ("/internet-tv/", "Internet TV"), ("/support/", "Support"), ("/sms/", "SMS alerts"), ("/about/", "About us"), ("/contact/", "Contact"),
+       ("/we-are-hiring/#apply", "Become an agent")]
 MENU_BTN = ('<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav">'
             '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" '
             'stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>')

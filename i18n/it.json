@@ -1242,5 +1242,22 @@
  "<b translate=\"no\">6 / WIFI</b>": "<b translate=\"no\">6 / WIFI</b>",
  "<b translate=\"no\">7 / CALL ME</b>": "<b translate=\"no\">7 / CALL ME</b>",
  "<b translate=\"no\">2</b>": "<b translate=\"no\">2</b>",
- "CALL ME": "CALL ME"
+ "CALL ME": "CALL ME",
+ "Apply in one minute": "Candidati in un minuto",
+ "Earn commission on every new Airtel 5G client you bring, and every time they renew.": "Guadagni una commissione per ogni nuovo cliente Airtel 5G che porti, e a ogni suo rinnovo.",
+ "Commission on every new Airtel 5G client you bring": "Commissione per ogni nuovo cliente Airtel 5G che porti",
+ "Commission again every time your clients renew through our Paybill": "Di nuovo una commissione ogni volta che i tuoi clienti rinnovano con il nostro Paybill",
+ "A free agent app on your phone to track your clients and earnings": "Un'app gratuita per agenti sul tuo telefono per seguire clienti e guadagni",
+ "Leads from our website in your area": "Contatti dal nostro sito nella tua zona",
+ "Apply": "Candidati",
+ "Become a sales agent": "Diventa agente di vendita",
+ "Fill this in and our team will call you within 2 working days.": "Compila il modulo e il nostro team ti chiamerà entro 2 giorni lavorativi.",
+ "<span class=\"hint\">We call you on this number. It is also your login for the agent app.</span>": "<span class=\"hint\">Ti chiamiamo a questo numero. È anche il tuo accesso all'app per agenti.</span>",
+ "Town or area": "Città o zona",
+ "e.g. Malindi": "es. Malindi",
+ "Role": "Ruolo",
+ "Both": "Entrambi",
+ "Sales experience (optional)": "Esperienza di vendita (facoltativo)",
+ "e.g. 2 years selling Airtel lines": "es. 2 anni di vendita di linee Airtel",
+ "Prefer email? Write to <a href=\"mailto:manager@seabreezedata.co.ke\">manager@seabreezedata.co.ke</a> with your name, phone number, town and county, the role you want and any sales experience.": "Preferisci l'email? Scrivi a <a href=\"mailto:manager@seabreezedata.co.ke\">manager@seabreezedata.co.ke</a> con nome, numero di telefono, città e contea, il ruolo che vuoi ed eventuale esperienza di vendita."
 }

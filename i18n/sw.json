@@ -1240,5 +1240,22 @@
  "<b translate=\"no\">6 / WIFI</b>": "<b translate=\"no\">6 / WIFI</b>",
  "<b translate=\"no\">7 / CALL ME</b>": "<b translate=\"no\">7 / CALL ME</b>",
  "<b translate=\"no\">2</b>": "<b translate=\"no\">2</b>",
- "CALL ME": "CALL ME"
+ "CALL ME": "CALL ME",
+ "Apply in one minute": "Tuma ombi kwa dakika moja",
+ "Earn commission on every new Airtel 5G client you bring, and every time they renew.": "Pata kamisheni kwa kila mteja mpya wa Airtel 5G unayemleta, na kila anapolipia tena.",
+ "Commission on every new Airtel 5G client you bring": "Kamisheni kwa kila mteja mpya wa Airtel 5G unayemleta",
+ "Commission again every time your clients renew through our Paybill": "Kamisheni tena kila wateja wako wanapolipia kupitia Paybill yetu",
+ "A free agent app on your phone to track your clients and earnings": "Programu ya bure ya wakala kwenye simu yako kufuatilia wateja na mapato yako",
+ "Leads from our website in your area": "Wateja watarajiwa kutoka tovuti yetu katika eneo lako",
+ "Apply": "Tuma ombi",
+ "Become a sales agent": "Kuwa wakala wa mauzo",
+ "Fill this in and our team will call you within 2 working days.": "Jaza fomu hii na timu yetu itakupigia ndani ya siku 2 za kazi.",
+ "<span class=\"hint\">We call you on this number. It is also your login for the agent app.</span>": "<span class=\"hint\">Tutakupigia kwa namba hii. Pia ndiyo utakayotumia kuingia kwenye programu ya wakala.</span>",
+ "Town or area": "Mji au eneo",
+ "e.g. Malindi": "mfano Malindi",
+ "Role": "Kazi",
+ "Both": "Zote mbili",
+ "Sales experience (optional)": "Uzoefu wa mauzo (si lazima)",
+ "e.g. 2 years selling Airtel lines": "mfano miaka 2 kuuza laini za Airtel",
+ "Prefer email? Write to <a href=\"mailto:manager@seabreezedata.co.ke\">manager@seabreezedata.co.ke</a> with your name, phone number, town and county, the role you want and any sales experience.": "Unapendelea barua pepe? Andika kwa <a href=\"mailto:manager@seabreezedata.co.ke\">manager@seabreezedata.co.ke</a> ukitaja jina lako, namba ya simu, mji na kaunti, kazi unayotaka na uzoefu wowote wa mauzo."
 }
