@@ -36,6 +36,9 @@ If Cloudflare shows "This project is disconnected from your Git account", reinst
 
 ## Domain
 
+Old or guessed addresses (for example `/airtel-5g/`, `/contact-us`, upper-case town links) are redirected to the right page in `functions/_middleware.js`, which also makes `/404` answer with a real 404. Add new redirects there, not in a `_redirects` file: Cloudflare ignores `_redirects` when Functions run.
+
+
 All page addresses (canonical links, sitemap, share links, Google data) use `https://seabreezedata.co.ke`. If the domain ever changes, replace that text in every file and resubmit `sitemap.xml` in Google Search Console.
 
 ## Things to keep current
