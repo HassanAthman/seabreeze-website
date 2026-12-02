@@ -121,7 +121,7 @@ ONBOARD = {
                       ("Confirm the Airtel code", "Airtel sends you a one-time code (OTP) by SMS. Share it only with Seabreeze on 0782&nbsp;998&nbsp;842 or 0734&nbsp;782&nbsp;203."),
                       ("Pay with the Airtel link", "You get a one-time Airtel payment link by SMS. Pay Airtel directly through it."),
                       ("Installer visits", "An Airtel installer calls you, checks your ID and sets up the router."),
-                      ("Renew every month", "Pay on M-Pesa Paybill 4129691, account = your 5G number.")],
+                      ("Renew every month", "Pay through M-Pesa Paybill 4129691, account = your 5G number.")],
                note="Never pay the installer cash. We never ask for your M-Pesa PIN.", cta="WhatsApp 0734 782 203"),
     "sw": dict(title="Pata Airtel 5G kwa <em>hatua 5</em>",
                steps=[("Tutumie maelezo yako", "Jina, simu, barua pepe na eneo, kwenye tovuti yetu au WhatsApp 0734 782 203."),
@@ -200,7 +200,7 @@ def build(out):
     files["share/status-renew_1080x1920"] = status("Renew your Airtel 5G from <em>any phone</em>",
         "Lipa na M-Pesa. No app, no data bundle, no *400# needed.", paybill_card(1.6), "Paybill 4129691")
     files["share/status-mdogo_1080x1920"] = status("Lipa <em>Mdogo Mdogo</em>",
-        "Pay from KES 500 at a time to Paybill 4129691. We renew your line when it adds up. No extra charge.",
+        "Pay from KES 500 at a time through Paybill 4129691. We renew your line when it adds up. No extra charge.",
         art.mdogo_art().replace('class="mdogo-art"', 'class="mdogo-art" width="860"'), "Paybill 4129691")
     files["share/status-get5g_1080x1920"] = status("Fast home WiFi, <em>no cables</em>",
         "Airtel 5G Smart Connect, installed by Airtel-trained and approved installers.", price_card(), "WhatsApp to get connected")

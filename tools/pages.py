@@ -30,7 +30,7 @@ MENU_BTN = ('<button class="menu-btn" type="button" aria-label="Menu" aria-expan
             '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" '
             'stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>')
 FOOT_COLS = [
-    ("Pay and renew", [("/renew-airtel-5g/", "Renew on Paybill 4129691"), ("/lipa-mdogo-mdogo/", "Lipa Mdogo Mdogo"),
+    ("Pay and renew", [("/renew-airtel-5g/", "Renew through Paybill 4129691"), ("/lipa-mdogo-mdogo/", "Lipa Mdogo Mdogo"),
                        ("/get-airtel-5g/", "Get Airtel 5G at home"), ("/#get5g", "Packages and prices")]),
     ("Help", [("/support/", "Help centre"), ("/support/change-wifi-password/", "Change your WiFi name and password"),
               ("/support/paid-no-internet/", "Paid but no internet"), ("/support/check-expiry/", "Check your expiry date"),
@@ -54,7 +54,7 @@ def footer_html():
     return ('<!--foot--><div>Head office: Malindi, Kilifi County. Agents across the Coast, Nairobi, the Rift Valley and western Kenya.</div>\n'
             f'    <div class="fcols">{cols}</div>\n'
             '    <p class="f-legal">Airtel 5G products and services are provided by Airtel Kenya. Airtel terms and conditions apply. '
-            'Seabreeze Data Ventures Ltd is an authorised Airtel partner. <a href="/terms/">Terms</a></p><!--/foot-->')
+            'Seabreeze Data Ventures Ltd is an authorised Airtel partner: we collect payments through Paybill 4129691 and remit them in full to Airtel. <a href="/terms/">Terms</a></p><!--/foot-->')
 
 def coverage_html():
     """Homepage: one tidy 'find your area' picker instead of a wall of town names."""
@@ -111,9 +111,9 @@ def county_page(slug, tpl):
     whole = f"the whole of {name} County"
     title = f"Airtel 5G Home Internet in {place} | Seabreeze 5G"
     desc = (f"Airtel 5G Smart Connect home WiFi across {whole}: {', '.join(towns[:4])} and more. "
-            "From KES 1,999 per month, unlimited data. Renew on M-Pesa Paybill 4129691.")
+            "From KES 1,999 per month, unlimited data. Renew through M-Pesa Paybill 4129691.")
     lead = (f"Unlimited home and office WiFi across {whole}, including {join(towns)}. "
-            "Installed by Airtel-trained and approved installers. Renew any time on M-Pesa Paybill 4129691.")
+            "Installed by Airtel-trained and approved installers. Renew any time through M-Pesa Paybill 4129691.")
     faq = [
         (f"Is Airtel 5G available in {name} County?",
          f"Yes. Our agents cover {whole}, including {join(towns[:5])}. Send your estate and nearest landmark on WhatsApp "
