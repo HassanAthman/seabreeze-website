@@ -80,9 +80,9 @@ SMS_NO = "0734 782 203"
 # (number, word, what you get): the one numbered menu of the SMS auto-answer on
 # 0734 782 203 (Hassan 28 Nov: few options, no duplicates). Old words still work.
 SMS_WORDS = [
-    ("1", "RENEW", "Step-by-step M-Pesa payment on Paybill 4129691, with your account number and amount."),
+    ("1", "RENEW", "Step-by-step M-Pesa payment through Paybill 4129691, with your account number and amount."),
     ("2", "", "Paid but no internet: we check your payment and our team contacts you."),
-    ("3", "NEW", "How to get Airtel 5G at home: pay KES 2,999 (15 Mbps) or 3,999 (30 Mbps) on Paybill 4129691 with your name as the account, we pay Airtel and Airtel sends the installer. Or send MPYA."),
+    ("3", "NEW", "How to get Airtel 5G at home: pay KES 2,999 (15 Mbps) or 3,999 (30 Mbps) through Paybill 4129691 with your name as the account, we pay Airtel and Airtel sends the installer. Or send MPYA."),
     ("4", "STATUS", "Your Airtel 5G status, expiry date and last payment. Sent only to the phone registered on the line."),
     ("5", "PRICE", "All packages and prices, with our Paybill number."),
     ("6", "WIFI", "How to change your WiFi name and password."),
@@ -173,7 +173,7 @@ G["check-expiry"] = dict(
         ("Open WhatsApp", "Start a chat with 0734 782 203.", ico("chat")),
         ("Send your Airtel 5G number", "For example 0101234567.", chat([("me", "0101234567")])),
         ("We reply with your expiry date", "And the amount to pay.",
-         chat([("me", "0101234567"), ("them", "Your plan ends on 12 December. Renew with KES 1,999 on Paybill 4129691.")])),
+         chat([("me", "0101234567"), ("them", "Your plan ends on 12 December. Renew with KES 1,999 through Paybill 4129691.")])),
     ],
     cta=("Ask on WhatsApp", "Hi Seabreeze, when does my plan end? My Airtel 5G number is:"),
     tip='Faster: SMS <b>EXPIRY</b> to 0734 782 203 for an instant answer. <a href="../sms-answers/">How it works</a>',
@@ -209,7 +209,7 @@ G["no-internet"] = dict(
     steps=[
         ("Look at the router lights", "No lights? Check the power cable and try another socket.", ico("lights")),
         ("Check if your plan has ended", '<a href="../check-expiry/">Ask us your expiry date</a> on WhatsApp.', ico("clock")),
-        ("Renew if it has ended", '<a href="../renew-paybill/">Pay on Paybill 4129691</a>.', ico("wallet")),
+        ("Renew if it has ended", '<a href="../renew-paybill/">Pay through Paybill 4129691</a>.', ico("wallet")),
         ("Restart the router", '<a href="../restart-router/">See how</a>', ico("power")),
     ],
     cta=("Still off? WhatsApp us", "Hi Seabreeze, I have no internet. My Airtel 5G number is:"),
@@ -293,7 +293,7 @@ G["sms-answers"] = dict(
         ("Open Messages on any phone", "No smartphone, app or internet needed.", ico("msg")),
         ("Send one word to 0734 782 203", "For example EXPIRY. Small letters are fine, in English or Kiswahili.", sms([("me", "expiry")], who="0734 782 203")),
         ("Get the answer in seconds", "The reply comes from CBriz Data.",
-         sms([("me", "expiry"), ("them", "Your Airtel 5G 0101234567 ends on 12 December. Renew with KES 1,999 on Paybill 4129691.")])),
+         sms([("me", "expiry"), ("them", "Your Airtel 5G 0101234567 ends on 12 December. Renew with KES 1,999 through Paybill 4129691.")])),
     ],
     words=True,
     tip="For your safety, we send expiry dates and payment details only to the phone number registered on your line.",
@@ -528,7 +528,7 @@ def main():
     (PUB / "support").mkdir(exist_ok=True)
     (PUB / "support" / "index.html").write_text(shell(
         "/support/", "Help centre: Airtel 5G, WiFi and router support | Seabreeze 5G",
-        "Seabreeze help centre for Airtel 5G home internet: renew on Paybill 4129691, fix no internet, change your WiFi password, check your expiry date.",
+        "Seabreeze help centre for Airtel 5G home internet: renew through Paybill 4129691, fix no internet, change your WiFi password, check your expiry date.",
         hub(), '\n<script src="/support.js" defer></script>', hub_ld))
     for slug, g in G.items():
         ld = {"@context": "https://schema.org", "@type": "HowTo" if g.get("steps") else "WebPage", "name": g["title"],
