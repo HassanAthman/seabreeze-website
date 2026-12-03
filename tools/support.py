@@ -247,9 +247,9 @@ G["lipa-mdogo-mdogo"] = dict(
     title="Pay in small amounts", icon="coins", topic="pay", minutes=1,
     summary="Lipa Mdogo Mdogo: pay bit by bit and we renew when it adds up.",
     steps=[
-        ("Send any amount from KES 500", "To Paybill 4129691, with your Airtel 5G number as the account.", ico("wallet")),
+        ("Send any amount from KES 500", "Through Paybill 4129691, with your Airtel 5G number as the account. Renewals only.", ico("wallet")),
         ("Get an SMS with your balance", "After every payment.", ico("msg")),
-        ("We renew when it adds up", "At KES 1,999 (15 Mbps) or KES 2,999 (30 Mbps). No extra charge.", ico("check")),
+        ("We renew when it adds up", "Only at the full KES 1,999 (15 Mbps) or KES 2,999 (30 Mbps). No internet until then. No extra charge. Airtel terms and conditions apply.", ico("check")),
     ],
     tip='<a href="/lipa-mdogo-mdogo/">How Lipa Mdogo Mdogo works</a>',
 )
