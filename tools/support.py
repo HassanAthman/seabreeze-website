@@ -249,7 +249,7 @@ G["lipa-mdogo-mdogo"] = dict(
     steps=[
         ("Send any amount from KES 500", "Through Paybill 4129691, with your Airtel 5G number as the account. 15 Mbps renewals only.", ico("wallet")),
         ("Get an SMS with your balance", "After every payment.", ico("msg")),
-        ("We renew when it adds up", "Only at the full KES 1,999, for the 15 Mbps package only. No internet until then. No extra charge. Airtel terms and conditions apply.", ico("check")),
+        ("We renew when it adds up", "Only at the full KES 1,999, for the 15 Mbps package only. No internet until then. No extra charge.", ico("check")),
     ],
     tip='<a href="/lipa-mdogo-mdogo/">How Lipa Mdogo Mdogo works</a>',
 )
