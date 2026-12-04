@@ -116,8 +116,8 @@ def county_page(slug, tpl):
             "Installed by Airtel-trained and approved installers. Renew any time through M-Pesa Paybill 4129691.")
     faq = [
         (f"Is Airtel 5G available in {name} County?",
-         f"Yes. Our agents cover {whole}, including {join(towns[:5])}. Send your estate and nearest landmark on WhatsApp "
-         "and we confirm coverage before you pay anything. The router also works in 4G areas."),
+         f"Our agents serve {whole}, including {join(towns[:5])}. The service runs on the Airtel network: 5G where Airtel has it and 4G, which covers most of Kenya, elsewhere."
+         " Send your estate and nearest landmark on WhatsApp and we check the Airtel signal before you pay. Airtel terms and conditions apply."),
         (f"How much is Airtel 5G home internet in {name} County?",
          "KES 1,999 for 15 Mbps or KES 2,999 for 30 Mbps every 30 days, with unlimited data (1,000 GB fair use). "
          "90 and 180-day plans are cheaper per month and have no connection fee."),
@@ -167,7 +167,7 @@ def county_page(slug, tpl):
     <h2 style="margin-top:8px">All of {esc(name)} County</h2>
     <div class="areas">{chips}</div>
     {note}
-    <p style="color:var(--muted);margin-top:12px">Your area not listed? It is still covered. Send us your estate on WhatsApp and we check the signal before you pay.</p>
+    <p style="color:var(--muted);margin-top:12px">Your area not listed? Our agents serve anywhere in Kenya with Airtel network coverage. Send us your estate on WhatsApp and we check the Airtel signal before you pay. Airtel terms and conditions apply.</p>
   </div>
 </section>
 <section style="padding-top:0">
