@@ -73,7 +73,7 @@ export async function onRequestPost({ request, env }) {
   if (!noEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
     return reply(400, { error: "Please enter your email address, or tick \"I don't have an email\"." });
   if (!county || !town) return reply(400, { error: "Please enter your county and town or estate." });
-  if (![15, 30].includes(speed)) return reply(400, { error: "Please choose 15 Mbps or 30 Mbps." });
+  if (![15, 30].includes(speed)) return reply(400, { error: "Please choose 15 Mbps or 40 Mbps." });
   if (![30, 90, 180].includes(days)) return reply(400, { error: "Please choose 30, 90 or 180 days." });
 
   if (!env.DB) return reply(503, { error: "Sorry, this is not available right now. Please WhatsApp 0734 782 203." });

@@ -82,7 +82,7 @@ SMS_NO = "0734 782 203"
 SMS_WORDS = [
     ("1", "RENEW", "Step-by-step M-Pesa payment through Paybill 4129691, with your account number and amount."),
     ("2", "", "Paid but no internet: we check your payment and our team contacts you."),
-    ("3", "NEW", "How to get Airtel 5G at home: pay KES 2,999 (15 Mbps) or 3,999 (30 Mbps) through Paybill 4129691 with your name as the account, we pay Airtel and Airtel sends the installer. Or send MPYA."),
+    ("3", "NEW", "How to get Airtel 5G at home: pay KES 2,999 (15 Mbps) or 3,999 (40 Mbps) through Paybill 4129691 with your name as the account, we pay Airtel and Airtel sends the installer. Or send MPYA."),
     ("4", "STATUS", "Your Airtel 5G status, expiry date and last payment. Sent only to the phone registered on the line."),
     ("5", "PRICE", "All packages and prices, with our Paybill number."),
     ("6", "WIFI", "How to change your WiFi name and password."),
@@ -123,7 +123,7 @@ G["renew-paybill"] = dict(
          mpesa("Lipa na M-PESA", ["1 Pay Bill", "2 Buy Goods"], sel=0)),
         ("Enter the business number", "Type <b>4129691</b>.", mpesa("Business no.", inp="4129691")),
         ("Enter your Airtel 5G number as the account", "For example 0101234567.", mpesa("Account no.", inp="0101234567")),
-        ("Enter the amount", "KES 1,999 for 15 Mbps or KES 2,999 for 30 Mbps.", mpesa("Amount", inp="1999")),
+        ("Enter the amount", "KES 1,999 for 15 Mbps or KES 2,999 for 40 Mbps.", mpesa("Amount", inp="1999")),
         ("Enter your PIN and send", "You get an SMS when your line is renewed.",
          mpesa("Pay KES 1,999 to", ["SEABREEZE", "Acc 0101234567", "Enter PIN"], inp="****")),
     ],
@@ -406,7 +406,7 @@ def hub():
 def prices_table():
     return ('<table class="ptable"><tr><th>Speed</th><th>30 days</th><th>90 days</th><th>180 days</th></tr>'
             '<tr><td>15 Mbps</td><td>KES 1,999</td><td>KES 5,399</td><td>KES 9,999</td></tr>'
-            '<tr><td>30 Mbps</td><td>KES 2,999</td><td>KES 8,099</td><td>KES 14,999</td></tr></table>'
+            '<tr><td>40 Mbps</td><td>KES 2,999</td><td>KES 8,099</td><td>KES 14,999</td></tr></table>'
             '<p class="qa-note">Unlimited data with a fair use limit of 1,000 GB per plan.</p>')
 
 def widget(kind):

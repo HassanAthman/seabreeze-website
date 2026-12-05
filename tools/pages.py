@@ -119,7 +119,7 @@ def county_page(slug, tpl):
          f"Our agents serve {whole}, including {join(towns[:5])}. The service runs on the Airtel network: 5G where Airtel has it and 4G, which covers most of Kenya, elsewhere."
          " Send your estate and nearest landmark on WhatsApp and we check the Airtel signal before you pay. Airtel terms and conditions apply."),
         (f"How much is Airtel 5G home internet in {name} County?",
-         "KES 1,999 for 15 Mbps or KES 2,999 for 30 Mbps every 30 days, with unlimited data (1,000 GB fair use). "
+         "KES 1,999 for 15 Mbps or KES 2,999 for 40 Mbps every 30 days, with unlimited data (1,000 GB fair use). "
          "90 and 180-day plans are cheaper per month and have no connection fee."),
         (f"How do I renew Airtel 5G in {name} County?",
          "M-Pesa, Lipa na M-Pesa, Pay Bill, business number 4129691, account number = your Airtel 5G line number, "
