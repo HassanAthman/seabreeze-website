@@ -283,3 +283,29 @@
   var c = ymd < 20261215 ? 'xmas-early' : (ymd <= 20261231 ? 'xmas-full' : 'xmas-off');
   document.documentElement.classList.add(c);
 })();
+
+/* Make Paybill 4129691 stand out wherever it appears in page text (Hassan, 6 Dec). */
+(function(){
+  var skip = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|SELECT|OPTION|B|STRONG|svg|text|TITLE)$/;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      if (n.nodeValue.indexOf('4129691') < 0) return NodeFilter.FILTER_REJECT;
+      for (var p = n.parentNode; p && p !== document.body; p = p.parentNode){
+        if (skip.test(p.nodeName) || (p.classList && (p.classList.contains('num') || p.classList.contains('paybill')))) return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes = [], n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function(t){
+    var parts = t.nodeValue.split(/((?:Paybill|Pay Bill|paybill) ?4129691|4129691)/);
+    var frag = document.createDocumentFragment();
+    parts.forEach(function(s){
+      if (!s) return;
+      if (/4129691/.test(s)){ var b = document.createElement('strong'); b.className = 'paybill'; b.textContent = s; frag.appendChild(b); }
+      else frag.appendChild(document.createTextNode(s));
+    });
+    t.parentNode.replaceChild(frag, t);
+  });
+})();
