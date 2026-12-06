@@ -666,3 +666,22 @@ footer .wrap{padding-block:36px 96px}
 @media (min-width:821px){.why-6{grid-template-columns:repeat(3,1fr)}}.why-6>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
 .g5-free{display:inline-block;background:var(--sun-soft);color:#14232b;border-left:4px solid var(--sun);border-radius:12px;padding:10px 14px;margin:10px 0 14px;font-size:.95rem;max-width:40em}.g5-free b{color:#0b3d47}
 .f-legal{margin-top:14px;font-size:.82rem;opacity:.85;max-width:60em}
+
+/* Christmas theme (Dec 2026). app.js sets html.xmas-early (to 14 Dec), html.xmas-full (15-31 Dec EAT) or html.xmas-off (from 1 Jan). */
+.xmas-bar{background:#8f1d22;color:#fff6e8;font-size:.92rem;border-bottom:3px solid #f5c542}
+.xmas-bar .wrap{display:flex;gap:12px;align-items:center;padding-block:10px}
+.xmas-bar p{margin:0}
+.xmas-bar a{color:#ffe08a;text-decoration:underline}
+.xmas-orn{flex:none}
+.xmas-bar .xf{display:none}
+html.xmas-full .xmas-bar .xe{display:none}
+html.xmas-full .xmas-bar .xf{display:block}
+html.xmas-off .xmas-bar{display:none}
+html.xmas-early header.top,html.xmas-full header.top{border-bottom:0;background-image:linear-gradient(90deg,#c0392b 0 25%,#1f7a4a 25% 50%,#f5c542 50% 75%,#1f7a4a 75%);background-size:48px 4px;background-repeat:repeat-x;background-position:bottom}
+html.xmas-early .hero,html.xmas-full .hero{position:relative;overflow:hidden}
+html.xmas-early .hero::before,html.xmas-full .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 75%);mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 75%);background-image:radial-gradient(circle,#fff 2px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.85) 1.3px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.3px);background-size:173px 149px,97px 113px,61px 71px;background-position:13px 21px,47px 5px,29px 53px}
+html.xmas-full .hero::before{opacity:.85;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 45%,transparent 90%);mask-image:linear-gradient(180deg,#000 0,#000 45%,transparent 90%);animation:xmas-snow 24s linear infinite}
+html.xmas-full .xmas-bar{background:linear-gradient(90deg,#8f1d22,#a8262c 50%,#1f5e3b)}
+.hero .wrap{position:relative}
+@keyframes xmas-snow{from{background-position:13px 21px,47px 5px,29px 53px}to{background-position:186px 1213px,144px 909px,90px 621px}}
+@media (prefers-reduced-motion:reduce){html.xmas-full .hero::before{animation:none}}
