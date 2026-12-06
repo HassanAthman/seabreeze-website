@@ -108,7 +108,7 @@ def price_card():
     row = lambda sp, p: (f'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:2px solid #d5e2e3">'
                          f'<b style="font:800 52px var(--display)">{sp}</b><span class="mono" style="font-size:46px">KES {p}</span></div>')
     return (f'<div style="background:#eef7f7;color:#0d2a33;border-radius:36px;padding:30px 48px;width:820px">'
-            f'{row("15 Mbps", "1,999")}{row("30 Mbps", "2,999")}'
+            f'{row("15 Mbps", "1,999")}{row("40 Mbps", "2,999")}'
             '<p style="font:500 28px var(--body);color:#4d6870;padding-top:20px">Per 30 days, unlimited. KES 1,000 connection fee on 30-day plans.</p></div>')
 
 def agents_card(width=520):

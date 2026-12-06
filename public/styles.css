@@ -685,3 +685,4 @@ html.xmas-full .xmas-bar{background:linear-gradient(90deg,#8f1d22,#a8262c 50%,#1
 .hero .wrap{position:relative}
 @keyframes xmas-snow{from{background-position:13px 21px,47px 5px,29px 53px}to{background-position:186px 1213px,144px 909px,90px 621px}}
 @media (prefers-reduced-motion:reduce){html.xmas-full .hero::before{animation:none}}
+.paybill,b:has(> .paybill){font-weight:800;white-space:nowrap}
