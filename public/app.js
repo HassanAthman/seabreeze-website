@@ -275,3 +275,11 @@
   var lang=(document.documentElement.lang||'en').slice(0,2), pre=(lang==='sw'||lang==='it')?'/'+lang:'';
   sel.addEventListener('change',function(){ if(sel.value) location.href=pre+sel.value; });
 })();
+
+/* Christmas theme switch, by the date in Nairobi (UTC+3). */
+(function(){
+  var d = new Date(Date.now() + 3*3600*1000);
+  var ymd = d.getUTCFullYear()*10000 + (d.getUTCMonth()+1)*100 + d.getUTCDate();
+  var c = ymd < 20261215 ? 'xmas-early' : (ymd <= 20261231 ? 'xmas-full' : 'xmas-off');
+  document.documentElement.classList.add(c);
+})();
