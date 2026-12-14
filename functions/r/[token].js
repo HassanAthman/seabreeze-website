@@ -11,8 +11,13 @@ const prettyDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "")
   ? new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
 const prettyTime = t => {
   const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(t || "");
-  return m ? `${prettyDay(`${m[1]}-${m[2]}-${m[3]}`)}, ${m[4]}:${m[5]}` : esc(t);
+  if (m) return `${prettyDay(`${m[1]}-${m[2]}-${m[3]}`)}, ${m[4]}:${m[5]}`;
+  return /^\d{4}-\d{2}-\d{2}$/.test(t || "") ? prettyDay(t) : esc(t);
 };
+// Payments made outside the paybill (cash, cheque, M-Pesa to Hassan, bank) carry
+// paid_by on the receipt (Hassan 14 Dec: receipts for all payments). No paid_by = paybill.
+const PAID_BY = { CASH: "Cash", CHEQUE: "Cheque", MPESA_DIRECT: "M-Pesa (direct, not paybill)", BANK: "Bank transfer", OTHER: "Other" };
+const REF_LABEL = { CHEQUE: "Cheque no.", MPESA_DIRECT: "M-Pesa code", BANK: "Bank reference" };
 const ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
 const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 function words(n) {
@@ -74,8 +79,9 @@ export async function onRequestGet({ params, env }) {
     ["Received from", esc(r.received_from)],
     ["For", esc(r.service)],
     period ? ["Service period", period] : null,
-    ["Paid by", `M-Pesa to Paybill ${esc(co.paybill || "4129691")}`],
-    ["M-Pesa code", `<b>${esc(r.mpesa_code)}</b>`],
+    ...(r.paid_by
+      ? [["Paid by", esc(PAID_BY[r.paid_by] || r.paid_by)], r.mpesa_code ? [REF_LABEL[r.paid_by] || "Reference", `<b>${esc(r.mpesa_code)}</b>`] : null]
+      : [["Paid by", `M-Pesa to Paybill ${esc(co.paybill || "4129691")}`], ["M-Pesa code", `<b>${esc(r.mpesa_code)}</b>`]]),
     ["Paid on", prettyTime(r.paid_at)],
     r.account_ref ? ["Account entered", esc(r.account_ref)] : null
   ].filter(Boolean);
