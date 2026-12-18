@@ -237,7 +237,7 @@ def switcher(page, current):
     for code, short, name, href in items:
         cur = ' aria-current="true"' if code == current else ""
         parts.append(f'<a href="{href}" hreflang="{code}" lang="{code}" title="{name}"{cur}>{short}</a>')
-    return '<nav class="lang" aria-label="Language">' + "".join(parts) + "</nav>"
+    return '<nav class="lang" aria-label="Language" translate="no">' + "".join(parts) + "</nav>"
 
 def add_chrome(src, page, lang):
     """hreflang links and the language switcher, on every language version."""
@@ -298,7 +298,10 @@ def translate(src, page, lang, table, missing):
     for k, v in table.get("_svg", {}).items():  # words drawn inside the artwork
         html = html.replace(f">{k}<", f">{v}<")
     path = "/" + page[: -len("index.html")]
-    html = re.sub(r'<html lang="[^"]*"', f'<html lang="{LANGS[lang][2]}"', html, count=1)
+    # translate="no": the visitor picked this language with the switcher, so the browser
+    # must not machine-translate it back (Chrome's "always translate Italian" did that on a
+    # client's laptop, 18 Dec 2026, and the IT button looked like it did nothing).
+    html = re.sub(r'<html lang="[^"]*"( translate="no")?', f'<html lang="{LANGS[lang][2]}" translate="no"', html, count=1)
     html = html.replace(f'<link rel="canonical" href="{SITE}{path}">', f'<link rel="canonical" href="{SITE}/{lang}{path}">')
     html = html.replace(f'<meta property="og:url" content="{SITE}{path}">', f'<meta property="og:url" content="{SITE}/{lang}{path}">')
     html = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{LANGS[lang][1]}">', html)

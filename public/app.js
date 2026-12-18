@@ -210,7 +210,7 @@
   var btn=document.querySelector('.menu-btn'), hd=document.querySelector('header.top');
   if(!btn||!hd) return;
   var ln=hd.querySelector('nav.lang'), mn=document.getElementById('mainnav');
-  if(ln && mn){ var cp=document.createElement('div'); cp.className='lang-in-menu'; cp.innerHTML=ln.innerHTML; mn.appendChild(cp); }
+  if(ln && mn){ var cp=document.createElement('div'); cp.className='lang-in-menu'; cp.setAttribute('translate','no'); cp.innerHTML=ln.innerHTML; mn.appendChild(cp); }
   function set(open){ hd.classList.toggle('open',open); btn.setAttribute('aria-expanded',open); }
   btn.addEventListener('click',function(){ set(!hd.classList.contains('open')); });
   document.querySelectorAll('#mainnav a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
