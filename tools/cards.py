@@ -109,27 +109,28 @@ def price_card():
                          f'<b style="font:800 52px var(--display)">{sp}</b><span class="mono" style="font-size:46px">KES {p}</span></div>')
     return (f'<div style="background:#eef7f7;color:#0d2a33;border-radius:36px;padding:30px 48px;width:820px">'
             f'{row("15 Mbps", "1,999")}{row("40 Mbps", "2,999")}'
-            '<p style="font:500 28px var(--body);color:#4d6870;padding-top:20px">Per 30 days, unlimited. KES 1,000 connection fee on 30-day plans.</p></div>')
+            '<p style="font:500 28px var(--body);color:#4d6870;padding-top:20px">Per 30 days, unlimited. New connections pay Airtel directly.</p></div>')
 
 def agents_card(width=520):
     return art.agents_art().replace('class="agents-art"', f'class="agents-art" width="{width}"')
 
 # ------------------------------------------------------ new client steps
 ONBOARD = {
+    # Hassan 21 Dec 2026: the client pays Airtel directly through Airtel's link; Airtel sets the amount.
     "en": dict(title="Get Airtel 5G in <em>5 steps</em>",
-               steps=[("Send us your details", "Name, phone, email and location, on our website or WhatsApp 0734 782 203."),
-                      ("Confirm the Airtel code", "Airtel sends you a one-time code (OTP) by SMS. Share it only with Seabreeze on 0782&nbsp;998&nbsp;842 or 0734&nbsp;782&nbsp;203."),
-                      ("Pay with the Airtel link", "You get a one-time Airtel payment link by SMS. Pay Airtel directly through it."),
-                      ("Installer visits", "An Airtel installer calls you, checks your ID and sets up the router."),
-                      ("Renew every month", "Pay through M-Pesa Paybill 4129691, account = your 5G number.")],
-               note="Never pay the installer cash. We never ask for your M-Pesa PIN.", cta="WhatsApp 0734 782 203"),
+               steps=[("Send us your details", "Name, phone, email and location, on our website or WhatsApp 0734 782 203. No email? We use ours."),
+                      ("Share Airtel's code fast", "Airtel sends you a one-time code (OTP) by SMS. Share it with Seabreeze within a minute, as it expires."),
+                      ("Pay Airtel directly", "Open Airtel's payment link, enter the number you pay from, then your PIN. If anything fails, Airtel reverses it."),
+                      ("Installer visits", "The Airtel installer checks the signal, registers you with your original ID and a second code, and connects you."),
+                      ("Happy code, then your 5G number", "Give the happy code only if you are satisfied. Then send us your 5G number and renew on Paybill 4129691.")],
+               note="Never pay the installer cash. Your PIN goes only into Airtel's prompt on your phone.", cta="WhatsApp 0734 782 203"),
     "sw": dict(title="Pata Airtel 5G kwa <em>hatua 5</em>",
-               steps=[("Tutumie maelezo yako", "Jina, simu, barua pepe na eneo, kwenye tovuti yetu au WhatsApp 0734 782 203."),
-                      ("Thibitisha nambari ya Airtel", "Airtel inakutumia nambari ya siri ya mara moja (OTP) kwa SMS. Mpe Seabreeze pekee kupitia 0782&nbsp;998&nbsp;842 au 0734&nbsp;782&nbsp;203."),
-                      ("Lipa kupitia kiungo cha Airtel", "Unapokea kiungo cha malipo cha Airtel kwa SMS. Lipa Airtel moja kwa moja kupitia kiungo hicho."),
-                      ("Fundi anakutembelea", "Fundi wa Airtel anakupigia, anakagua kitambulisho chako na kuweka router."),
-                      ("Lipia kila mwezi", "Lipa kwa M-Pesa Paybill 4129691, akaunti = nambari yako ya 5G.")],
-               note="Usimlipe fundi pesa taslimu. Hatutawahi kuuliza PIN yako ya M-Pesa.", cta="WhatsApp 0734 782 203"),
+               steps=[("Tutumie maelezo yako", "Jina, simu, email na eneo, kwenye tovuti yetu au WhatsApp 0734 782 203. Huna email? Tunatumia yetu."),
+                      ("Tutumie nambari ya Airtel haraka", "Airtel inakutumia nambari ya siri ya mara moja (OTP) kwa SMS. Mpe Seabreeze ndani ya dakika moja, kwani inaisha muda."),
+                      ("Lipa Airtel moja kwa moja", "Fungua link ya malipo ya Airtel, weka nambari unayolipia, kisha PIN yako. Jambo likikwama, Airtel inarudisha pesa."),
+                      ("Fundi anakutembelea", "Fundi wa Airtel anaangalia mtandao, anakusajili kwa kitambulisho halisi na nambari ya siri ya pili, na kukuunganisha."),
+                      ("Happy code, kisha nambari yako ya 5G", "Toa happy code ukiridhika tu. Kisha tutumie nambari yako ya 5G na ulipie kwa Paybill 4129691.")],
+               note="Usimlipe fundi pesa taslimu. PIN yako inaingia tu kwenye ujumbe wa Airtel kwenye simu yako.", cta="WhatsApp 0734 782 203"),
 }
 
 def onboard(lang, w, h):

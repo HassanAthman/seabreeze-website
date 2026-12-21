@@ -82,7 +82,7 @@ SMS_NO = "0734 782 203"
 SMS_WORDS = [
     ("1", "RENEW", "Step-by-step M-Pesa payment through Paybill 4129691, with your account number and amount."),
     ("2", "", "Paid but no internet: we check your payment and our team contacts you."),
-    ("3", "NEW", "How to get Airtel 5G at home: pay KES 2,999 (15 Mbps) or 3,999 (40 Mbps) through Paybill 4129691 with your name as the account, we pay Airtel and Airtel sends the installer. Or send MPYA."),
+    ("3", "NEW", "How to get Airtel 5G at home: send your details, share Airtel's code with us, then pay Airtel directly through its payment link. Airtel's installer connects you. Or send MPYA."),
     ("4", "STATUS", "Your Airtel 5G status, expiry date and last payment. Sent only to the phone registered on the line."),
     ("5", "PRICE", "All packages and prices, with our Paybill number."),
     ("6", "WIFI", "How to change your WiFi name and password."),
