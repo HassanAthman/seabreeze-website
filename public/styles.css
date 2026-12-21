@@ -686,3 +686,14 @@ html.xmas-full .xmas-bar{background:linear-gradient(90deg,#8f1d22,#a8262c 50%,#1
 @keyframes xmas-snow{from{background-position:13px 21px,47px 5px,29px 53px}to{background-position:186px 1213px,144px 909px,90px 621px}}
 @media (prefers-reduced-motion:reduce){html.xmas-full .hero::before{animation:none}}
 .paybill,b:has(> .paybill){font-weight:800;white-space:nowrap}
+/* Check when your plan ends (/support/check-expiry/, public/expiry.js) */
+.xc-out{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--bg);display:grid;gap:6px}
+.xc-out p{margin:0}
+.xc-out[hidden],.xc-out p[hidden]{display:none}
+.xc-msg{font-weight:700;font-size:1.05rem}
+.xc-renew{font-weight:600}
+.xc-note{color:var(--muted);font-size:.9rem}
+.xc-active{border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 10%,var(--bg))}
+.xc-today,.xc-expired{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--bg))}
+.xc-error,.xc-not_found,.xc-unknown{border-color:var(--line)}
+.xc-or{font-size:1.15rem;margin-top:8px}

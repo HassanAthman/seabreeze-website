@@ -36,6 +36,9 @@ const ALIASES = {
   "/apply": "/get-airtel-5g/",
   "/coverage-areas": "/coverage/",
   "/help": "/support/",
+  "/expiry": "/support/check-expiry/",
+  "/check-expiry": "/support/check-expiry/",
+  "/expiry-date": "/support/check-expiry/",
   "/faq": "/support/",
   "/careers": "/we-are-hiring/",
   "/jobs": "/we-are-hiring/",
@@ -46,7 +49,7 @@ const ALIASES = {
   "/brand": "/",
   "/og": "/",
 };
-const LANG_ALIASES = ["/airtel-5g", "/home", "/about-us", "/contact-us", "/renew", "/help", "/faq", "/lipa-mdogo"];
+const LANG_ALIASES = ["/airtel-5g", "/home", "/about-us", "/contact-us", "/renew", "/help", "/faq", "/lipa-mdogo", "/expiry", "/check-expiry"];
 for (const lang of ["/sw", "/it"]) {
   for (const from of LANG_ALIASES) ALIASES[lang + from] = lang + ALIASES[from];
 }
