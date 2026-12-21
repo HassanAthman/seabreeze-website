@@ -168,7 +168,8 @@ G["change-wifi-password"] = dict(
 
 G["check-expiry"] = dict(
     title="Check when your plan ends", icon="clock", topic="account", minutes=1,
-    summary="We tell you your expiry date and the amount to pay.",
+    summary="Type your Airtel 5G number and see your expiry date right away.",
+    widget="expiry",
     steps=[
         ("Open WhatsApp", "Start a chat with 0734 782 203.", ico("chat")),
         ("Send your Airtel 5G number", "For example 0101234567.", chat([("me", "0101234567")])),
@@ -176,7 +177,7 @@ G["check-expiry"] = dict(
          chat([("me", "0101234567"), ("them", "Your plan ends on 12 December. Renew with KES 1,999 through Paybill 4129691.")])),
     ],
     cta=("Ask on WhatsApp", "Hi Seabreeze, when does my plan end? My Airtel 5G number is:"),
-    tip='Faster: SMS <b>EXPIRY</b> to 0734 782 203 for an instant answer. <a href="../sms-answers/">How it works</a>',
+    tip='No internet on this phone? SMS <b>EXPIRY</b> to 0734 782 203 for an instant answer. <a href="../sms-answers/">How it works</a>',
 )
 
 G["slow-internet"] = dict(
@@ -208,7 +209,7 @@ G["no-internet"] = dict(
     summary="Find out if it is the power, your plan or the router.",
     steps=[
         ("Look at the router lights", "No lights? Check the power cable and try another socket.", ico("lights")),
-        ("Check if your plan has ended", '<a href="../check-expiry/">Ask us your expiry date</a> on WhatsApp.', ico("clock")),
+        ("Check if your plan has ended", '<a href="../check-expiry/">Check your expiry date</a> with your 5G number.', ico("clock")),
         ("Renew if it has ended", '<a href="../renew-paybill/">Pay through Paybill 4129691</a>.', ico("wallet")),
         ("Restart the router", '<a href="../restart-router/">See how</a>', ico("power")),
     ],
@@ -296,7 +297,7 @@ G["sms-answers"] = dict(
          sms([("me", "expiry"), ("them", "Your Airtel 5G 0101234567 ends on 12 December. Renew with KES 1,999 through Paybill 4129691.")])),
     ],
     words=True,
-    tip="For your safety, we send expiry dates and payment details only to the phone number registered on your line.",
+    tip="For your safety, we send your name and payment details only to the phone number registered on your line.",
 )
 
 TOPICS = [
@@ -409,7 +410,21 @@ def prices_table():
             '<tr><td>40 Mbps</td><td>KES 2,999</td><td>KES 8,099</td><td>KES 14,999</td></tr></table>'
             '<p class="qa-note">Unlimited data with a fair use limit of 1,000 GB per plan.</p>')
 
+def expiry_widget():
+    # Live check against CBriz through /api/check-expiry (functions/api/check-expiry.js), driven by /expiry.js.
+    # Only the expiry date is shown: no name or payments (Hassan 29 Nov rule for the SMS bot).
+    return f'''<form class="lead xc" id="xcForm" novalidate>
+      <label for="xc-line">Your Airtel 5G number (router number)<input id="xc-line" name="line" inputmode="tel" autocomplete="off" placeholder="e.g. 0712 345 678" required maxlength="30"><span class="hint">The number of the SIM inside your router. It is also your Paybill account number. Old accounts start with A, e.g. A0000 12345.</span></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn btn-sun" type="submit">Check my expiry date</button>
+      <div class="xc-out" id="xcOut" role="status" aria-live="polite" hidden><p class="xc-msg"></p><p class="xc-renew"></p><p class="xc-note"></p></div>
+      <p class="hint" style="margin:0">We only show the date your plan ends. Your name and payments are never shown here.</p>
+    </form>
+    <h2 class="xc-or">Or ask us on WhatsApp</h2>'''
+
 def widget(kind):
+    if kind == "expiry":
+        return expiry_widget()
     restart = kind == "restart"
     return f'''<div class="r3 r3-art"{' data-start="restart"' if restart else ''}>
       <div class="r3-stage">
@@ -535,7 +550,8 @@ def main():
               "description": g["summary"], "url": f"{SITE}/support/{slug}/"}
         if g.get("steps"):
             ld["step"] = [{"@type": "HowToStep", "text": a} for a, _d, _v in g["steps"]]
-        scripts = '\n<script src="/support.js" defer></script>' + ('\n<script src="/guide3d.js" defer></script>' if g.get("widget") else "")
+        scripts = '\n<script src="/support.js" defer></script>' + ('\n<script src="/expiry.js" defer></script>' if g.get("widget") == "expiry"
+            else '\n<script src="/guide3d.js" defer></script>' if g.get("widget") else "")
         out = PUB / "support" / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(shell(f"/support/{slug}/", f'{g["title"]} | Seabreeze 5G help', g["summary"], guide(slug), scripts, ld))
