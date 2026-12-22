@@ -1371,5 +1371,6 @@
  "Or ask us on WhatsApp": "Au tuulize kwa WhatsApp",
  "No internet on this phone? SMS <b>EXPIRY</b> to 0734 782 203 for an instant answer. <a href=\"../sms-answers/\">How it works</a>": "Huna intaneti kwenye simu hii? Tuma SMS <b>EXPIRY</b> kwa 0734 782 203 upate jibu papo hapo. <a href=\"../sms-answers/\">Jinsi inavyofanya kazi</a>",
  "<a href=\"../check-expiry/\">Check your expiry date</a> with your 5G number.": "<a href=\"../check-expiry/\">Angalia tarehe yako ya mwisho</a> kwa namba yako ya 5G.",
- "For your safety, we send your name and payment details only to the phone number registered on your line.": "Kwa usalama wako, tunatuma jina lako na taarifa za malipo kwa namba ya simu iliyosajiliwa kwenye laini yako pekee."
+ "For your safety, we send your name and payment details only to the phone number registered on your line.": "Kwa usalama wako, tunatuma jina lako na taarifa za malipo kwa namba ya simu iliyosajiliwa kwenye laini yako pekee.",
+ "<span class=\"hint\">We advise 30 days first, as a test. Once you are happy, you can pay for more months.</span>": "<span class=\"hint\">Tunashauri uanze na siku 30 kama majaribio. Ukiridhika, unaweza kulipia miezi zaidi.</span>"
 }
