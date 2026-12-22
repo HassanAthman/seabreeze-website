@@ -677,6 +677,8 @@ footer .wrap{padding-block:36px 96px}
 html.xmas-full .xmas-bar .xe{display:none}
 html.xmas-full .xmas-bar .xf{display:block}
 html.xmas-off .xmas-bar{display:none}
+/* 99/- offer text ends with the offer on 31 Dec (Hassan 22 Dec: full prices from 1 Jan). */
+html.xmas-off .xmas-only{display:none}
 html.xmas-early header.top,html.xmas-full header.top{border-bottom:0;background-image:linear-gradient(90deg,#c0392b 0 25%,#1f7a4a 25% 50%,#f5c542 50% 75%,#1f7a4a 75%);background-size:48px 4px;background-repeat:repeat-x;background-position:bottom}
 html.xmas-early .hero,html.xmas-full .hero{position:relative;overflow:hidden}
 html.xmas-early .hero::before,html.xmas-full .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 75%);mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 75%);background-image:radial-gradient(circle,#fff 2px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.85) 1.3px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.3px);background-size:173px 149px,97px 113px,61px 71px;background-position:13px 21px,47px 5px,29px 53px}
