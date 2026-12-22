@@ -309,3 +309,20 @@
     t.parentNode.replaceChild(frag, t);
   });
 })();
+
+/* Phones: the four things clients come for, always one tap away. Replaces the floating WhatsApp
+   button there, which covered other buttons. */
+(function(){
+  if (!document.querySelector('a.wa')) return;
+  var lang=(document.documentElement.lang||'en').slice(0,2), pre=(lang==='sw'||lang==='it')?'/'+lang:'';
+  var q=document.querySelector('.qx'); if (q && pre) q.action=pre+'/support/check-expiry/';   // the answer in the visitor's language
+  var t={en:['Renew','My expiry','Get 5G','WhatsApp','Quick links'],sw:['Lipia','Inaisha lini','Pata 5G','WhatsApp','Viungo vya haraka'],it:['Rinnova','Scadenza','Attiva 5G','WhatsApp','Link rapidi']};
+  var l=t[lang]||t.en;
+  var items=[[pre+'/#renew','M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5'],
+    [pre+'/support/check-expiry/','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4'],
+    [pre+'/get-airtel-5g/','M12 20h.01M8.500 16.500a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M2 9.500a15 15 0 0 1 20 0'],
+    ['https://wa.me/254734782203','M4 20l1.400-4A8 8 0 1 1 8 18.600zM9 9.500c0 3 2.500 5.500 5.500 5.500']];
+  var nav=document.createElement('nav'); nav.className='mbar'; nav.setAttribute('aria-label',l[4]);
+  nav.innerHTML=items.map(function(x,i){ return '<a href="'+x[0]+'"'+(i===3?' target="_blank" rel="noopener"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+x[1]+'"/></svg>'+l[i]+'</a>'; }).join('');
+  document.body.appendChild(nav); document.body.classList.add('has-mbar');
+})();
