@@ -420,6 +420,7 @@ def expiry_widget():
       <div class="xc-out" id="xcOut" role="status" aria-live="polite" hidden><p class="xc-msg"></p><p class="xc-renew"></p><p class="xc-note"></p></div>
       <p class="hint" style="margin:0">We only show the date your plan ends. Your name and payments are never shown here.</p>
     </form>
+    <div class="xc-chat" id="xcChat" role="log" aria-live="polite" hidden></div>
     <h2 class="xc-or">Or ask us on WhatsApp</h2>'''
 
 def widget(kind):
