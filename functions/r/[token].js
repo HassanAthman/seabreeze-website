@@ -76,7 +76,11 @@ export async function onRequestGet({ params, env }) {
     if (r.is_advance) period += `<div class="words">Paid in advance: starts when the current plan ends.</div>`;
   } else if (r.lead_id) period = "30 days from the day the router is connected";
   const rows = [
-    ["Received from", esc(r.received_from)],
+    // A company or another person the client asked for, with their KRA PIN (Hassan 23 Dec 2026).
+    // The 5G client is named too, because the M-Pesa payment came from them.
+    ["Received from", `<b>${esc(r.received_from)}</b>`],
+    r.payer_pin ? ["Payer's KRA PIN", `<b>${esc(r.payer_pin)}</b>`] : null,
+    r.client_name ? ["5G client", esc(r.client_name)] : null,
     ["For", esc(r.service)],
     period ? ["Service period", period] : null,
     ...(r.paid_by
