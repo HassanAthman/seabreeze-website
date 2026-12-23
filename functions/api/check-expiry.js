@@ -64,6 +64,14 @@ const EXPIRY = `(CASE WHEN ${EXACT} AND date(substr(c.next_renewal_date,1,10)) I
   THEN substr(c.next_renewal_date,1,10)
   ELSE NULLIF(MAX(COALESCE(${STORED},''), COALESCE(${PAID_THROUGH},'')),'') END)`;
 
+// Paid ahead (copy of PAID_AHEAD in cbriz-dashboard workers/cbriz-sms-sender/expiry-sql.js, Hassan
+// 23 Dec): the client paid for several months and we renew with Airtel one month at a time. Airtel's
+// date is then only the end of this month, so the page shows no date and never asks for a payment.
+const PAID_AHEAD = `(EXISTS (SELECT 1 FROM owner_notes n WHERE n.customer_id = c.id AND n.kind = 'PREPAID_OWED'
+    AND n.status = 'OPEN' AND n.owed_loads > 0)
+  OR EXISTS (SELECT 1 FROM mpesa_payments pa WHERE pa.customer_id = c.id AND pa.processing_status IN ('MATCHED','EARLY_RENEWAL','NEW_CUSTOMER')
+    AND pa.trans_amount >= 5299 AND date(substr(pa.calculated_next_renewal,1,10)) > date(substr(c.next_renewal_date,1,10),'+5 days')))`;
+
 const NINE = (col) => `substr(replace(replace(replace(COALESCE(${col},''),' ',''),'+',''),'-',''),-9)`;
 // Same match as the SMS bot (cbriz-sms-sender auto-reply.js customerForIdentifier).
 const MATCH_NUMERIC = `((${NINE("c.airtel_msisdn")} = ?1 AND length(replace(replace(COALESCE(c.airtel_msisdn,''),' ',''),'+','')) >= 9)
@@ -72,7 +80,7 @@ const MATCH_ACCOUNT = `(upper(COALESCE(c.airtel_account,'')) GLOB '*[0-9]*' AND 
    AND ltrim(replace(upper(trim(c.airtel_account)),'A',''),'0') = ?1)`;
 
 export function lookupSql(kind) {
-  return `SELECT ${EXPIRY} AS expiry, CASE WHEN ${EXACT} THEN 1 ELSE 0 END AS exact
+  return `SELECT ${EXPIRY} AS expiry, CASE WHEN ${EXACT} THEN 1 ELSE 0 END AS exact, ${PAID_AHEAD} AS paid_ahead
     FROM customers c
     WHERE c.customer_status IN ('ACTIVE','INACTIVE','UNVERIFIED') AND ${kind === "NUMERIC" ? MATCH_NUMERIC : MATCH_ACCOUNT}
     ORDER BY CASE c.customer_status WHEN 'ACTIVE' THEN 0 WHEN 'INACTIVE' THEN 1 ELSE 2 END, c.id DESC
@@ -94,6 +102,8 @@ const MSG = {
     notFound: (l) => `We could not find ${l}. We only hold lines that pay through Seabreeze, not all Airtel clients. Check the number on your router or on your M-Pesa message, or WhatsApp us on ${WA}.`,
     unknown: (l) => `We do not have the end date for ${l} yet. WhatsApp us on ${WA} and we will check it with Airtel.`,
     active: (l, d) => `Your Airtel 5G ${l} is active until ${d}, 11:59 PM.`,
+    ahead: (l) => `Your Airtel 5G ${l} is active and your paid months continue. You do not need to pay anything now.`,
+    aheadLate: (l) => `Your Airtel 5G ${l} is already paid for and is being renewed. You do not need to pay anything now. No internet? WhatsApp us on ${WA}.`,
     today: (l) => `Your Airtel 5G ${l} ends today at 11:59 PM.`,
     expired: (l, d) => `Your Airtel 5G ${l} ended on ${d}.`,
     left: (n) => (n === 1 ? "1 day left." : `${n} days left.`),
@@ -109,6 +119,8 @@ const MSG = {
     notFound: (l) => `Hatukupata ${l}. Tuna rekodi za wanaolipia kupitia Seabreeze tu, si wateja wote wa Airtel. Angalia namba kwenye router yako au kwenye ujumbe wa M-Pesa, au tuma WhatsApp ${WA}.`,
     unknown: (l) => `Bado hatuna tarehe ya mwisho ya ${l}. Tuma WhatsApp ${WA} na tutaiangalia kwa Airtel.`,
     active: (l, d) => `Airtel 5G yako ${l} inafanya kazi hadi ${d}, saa 5:59 usiku.`,
+    ahead: (l) => `Airtel 5G yako ${l} inafanya kazi na miezi uliyolipia inaendelea. Huhitaji kulipa chochote sasa.`,
+    aheadLate: (l) => `Airtel 5G yako ${l} imeshalipiwa na inawekwa upya. Huhitaji kulipa chochote sasa. Hakuna internet? Tuma WhatsApp ${WA}.`,
     today: (l) => `Airtel 5G yako ${l} inaisha leo saa 5:59 usiku.`,
     expired: (l, d) => `Airtel 5G yako ${l} iliisha ${d}.`,
     left: (n) => (n === 1 ? "Imebaki siku 1." : `Zimebaki siku ${n}.`),
@@ -124,6 +136,8 @@ const MSG = {
     notFound: (l) => `Non abbiamo trovato ${l}. Abbiamo solo le linee che pagano tramite Seabreeze, non tutti i clienti Airtel. Controlla il numero sul router o nel messaggio M-Pesa, oppure scrivici su WhatsApp al ${WA}.`,
     unknown: (l) => `Non abbiamo ancora la data di scadenza di ${l}. Scrivici su WhatsApp al ${WA} e la verifichiamo con Airtel.`,
     active: (l, d) => `Il tuo Airtel 5G ${l} è attivo fino a ${d}, ore 23:59.`,
+    ahead: (l) => `Il tuo Airtel 5G ${l} è attivo e i mesi già pagati continuano. Non devi pagare nulla ora.`,
+    aheadLate: (l) => `Il tuo Airtel 5G ${l} è già pagato ed è in fase di rinnovo. Non devi pagare nulla ora. Niente internet? Scrivici su WhatsApp al ${WA}.`,
     today: (l) => `Il tuo Airtel 5G ${l} scade oggi alle 23:59.`,
     expired: (l, d) => `Il tuo Airtel 5G ${l} è scaduto il ${d}.`,
     left: (n) => (n === 1 ? "Manca 1 giorno." : `Mancano ${n} giorni.`),
@@ -142,6 +156,8 @@ export function answer(row, ident, lang = "en", today = nairobiToday()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(exp) || Number.isNaN(Date.parse(exp + "T12:00:00Z")))
     return { status: "unknown", line, message: m.unknown(line) };
   const days = dayDiff(exp, today);
+  if (Number(row.paid_ahead) === 1)
+    return { status: "active", line, message: days >= 0 ? m.ahead(line) : m.aheadLate(line), renew: null, note: null };
   const note = Number(row.exact) === 1 ? null : m.estimate;
   if (days > 0) {
     const extra = days <= 5 ? `${m.early} ${m.renew(line)}` : null;
