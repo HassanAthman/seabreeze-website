@@ -8,12 +8,18 @@
 // (renewal_monitor_settings.website_update_alert_phones) through sms_outbox, which
 // cbriz-sms-sender sends between 08:00 and 20:00 Kenya time.
 //
-// Body: { line, name, phone, alt_phone, expiry, note, lang, website (honeypot) }
+// The expiry check page (/support/check-expiry/) asks a visitor for a phone, and the town if they like, and posts it here
+// with from: "expiry" (Hassan 23 Dec). No name is needed: staff add the registered name from Airtel.
+// For a line CBriz does not have, Airtel's USSD reply then saves the client with this phone
+// (cbriz-dashboard functions/_lib/site-catch.js), without an approval.
+//
+// Body: { from, town, line, name, phone, alt_phone, expiry, note, lang, website (honeypot) }
 
 const MAX_PER_CLIENT_PER_DAY = 6;
 const MAX_PER_LINE_PER_DAY = 3;
 // Staff phones that get the alert (Hassan, 25 Nov 2026: two numbers).
 // Override with renewal_monitor_settings.website_update_alert_phones (comma separated).
+const OFFICE = ["720499691", "734782203", "782998842"];   // never a client's phone
 const DEFAULT_ALERT_PHONES = "254782998842,254734782203";
 
 function reply(status, body) {
@@ -72,6 +78,8 @@ const MSG = {
     line: "Please enter your Airtel 5G line number (the number of your router), e.g. 0712 345 678.",
     name: "Please enter your full name.",
     phone: "Please enter a valid Kenyan phone number for SMS, e.g. 0712 345 678.",
+    own: "That is the router number. Please give a phone you carry with you.",
+    got: "Thank you, we are glad to have you! We will remind you before your plan ends, and we are one message away if you ever need help.",
     alt: "The other phone number is not valid. Check it or leave it empty.",
     expiry: "Please pick a real date for when your plan ends, or leave it empty.",
     busy: "Sorry, this is not available right now. Please WhatsApp 0734 782 203.",
@@ -84,6 +92,8 @@ const MSG = {
     line: "Tafadhali andika namba ya laini yako ya Airtel 5G (namba ya router yako), mfano 0712 345 678.",
     name: "Tafadhali andika jina lako kamili.",
     phone: "Tafadhali andika namba sahihi ya simu ya Kenya ya kupokea SMS, mfano 0712 345 678.",
+    own: "Hiyo ni namba ya router. Tafadhali andika namba ya simu unayotembea nayo.",
+    got: "Asante, tunafurahi kuwa nawe! Tutakukumbusha kabla kifurushi chako hakijaisha, na ukihitaji msaada tutumie ujumbe tu.",
     alt: "Namba ya simu nyingine si sahihi. Iangalie au iache wazi.",
     expiry: "Tafadhali chagua tarehe sahihi kifurushi chako kinapoisha, au iache wazi.",
     busy: "Samahani, huduma hii haipatikani sasa. Tafadhali tuma WhatsApp 0734 782 203.",
@@ -96,6 +106,8 @@ const MSG = {
     line: "Inserisci il numero della tua linea Airtel 5G (il numero del router), es. 0712 345 678.",
     name: "Inserisci il tuo nome e cognome.",
     phone: "Inserisci un numero di telefono keniota valido per gli SMS, es. 0712 345 678.",
+    own: "Questo è il numero del router. Inserisci un telefono che porti con te.",
+    got: "Grazie, siamo felici di averti con noi! Ti avviseremo prima della scadenza del piano e, se ti serve aiuto, basta un messaggio.",
     alt: "L'altro numero di telefono non è valido. Controllalo o lascialo vuoto.",
     expiry: "Scegli una data valida di scadenza del piano, o lascia vuoto.",
     busy: "Spiacenti, il servizio non è disponibile ora. Scrivici su WhatsApp al 0734 782 203.",
@@ -120,16 +132,20 @@ export async function onRequestPost({ request, env }) {
 
   const lineInput = text(b.line, 30);
   const ident = airtelIdentifier(lineInput);
-  const name = text(b.name, 120);
+  const fromExpiry = b.from === "expiry";
+  let name = text(b.name, 120);
   const phone = normalizeKenyanPhone(b.phone);
   const altRaw = text(b.alt_phone, 20);
   const alt = altRaw ? normalizeKenyanPhone(altRaw) : null;
   const expiry = text(b.expiry, 10);
-  const note = text(b.note, 300);
+  // The town goes in the note as "Town: Malindi"; CBriz reads it back from there.
+  const town = fromExpiry ? text(b.town, 60) : "";
+  const note = town ? `Town: ${town}` : text(b.note, 300);
 
   if (!ident) return reply(400, { error: m.line });
-  if (!name || name.length < 3) return reply(400, { error: m.name });
-  if (!phone) return reply(400, { error: m.phone });
+  if (!fromExpiry && name.length < 3) return reply(400, { error: m.name });
+  if (!phone || (fromExpiry && OFFICE.includes(phone.slice(-9)))) return reply(400, { error: m.phone });
+  if (fromExpiry && phone.slice(-9) === ident.key) return reply(400, { error: m.own });
   if (altRaw && !alt) return reply(400, { error: m.alt });
   if (expiry && !(/^\d{4}-\d{2}-\d{2}$/.test(expiry) && !Number.isNaN(Date.parse(expiry + "T12:00:00Z"))
       && new Date(expiry + "T12:00:00Z").toISOString().slice(0, 10) === expiry)) return reply(400, { error: m.expiry });
@@ -150,6 +166,9 @@ export async function onRequestPost({ request, env }) {
       return reply(429, { error: m.many });
 
     const ref = updateRef();
+    // A phone sent from the expiry check must not wipe a name the client gave earlier.
+    if (!name) name = (await env.DB.prepare(`SELECT client_name FROM website_client_updates WHERE line_key = ?1 AND status = 'PENDING' ORDER BY id DESC LIMIT 1`)
+      .bind(ident.key).first())?.client_name || "";
     // A newer submission for the same line replaces an older one still waiting
     // (the client corrected a typo); staff only see the latest.
     await env.DB.batch([
@@ -176,7 +195,9 @@ export async function onRequestPost({ request, env }) {
             substr(replace(replace(COALESCE(airtel_msisdn,''),' ',''),'+',''), -9) = ?1
             OR UPPER(TRIM(COALESCE(airtel_account,''))) = ?1) LIMIT 1`).bind(ident.key).first();
         const who = known ? `existing client #${known.id}` : "NEW line, not in CBriz";
-        const message = `CBriz website update ${ref}: ${name}, line ${line} (${who}), SMS phone 0${phone.slice(3)}.` +
+        const message = fromExpiry && !known
+          ? `CBriz: ${line} was checked on the website and is NEW to us. Reach them on 0${phone.slice(3)}${town ? ` (${town.slice(0, 25)})` : ""}. Dial it in Today's Airtel checks and CBriz saves the client.`
+          : `CBriz website update ${ref}: ${name || "no name given"}, line ${line} (${who}), SMS phone 0${phone.slice(3)}.` +
           ` Verify, then approve in CBriz > Website Approvals.`;
         for (const to of phones) {
           await env.DB.prepare(`INSERT INTO sms_outbox (customer_id, phone, message, purpose, requested_by, status)
@@ -188,7 +209,7 @@ export async function onRequestPost({ request, env }) {
       console.error("Update alert not queued", String(e));
     }
 
-    return reply(201, { ok: true, ref, message: m.ok(ref) });
+    return reply(201, { ok: true, ref, message: fromExpiry ? m.got : m.ok(ref) });
   } catch (e) {
     console.error("update-details failed", String(e));
     return reply(500, { error: m.fail });

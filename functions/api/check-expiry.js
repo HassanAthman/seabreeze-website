@@ -12,6 +12,11 @@
 // of truth). Otherwise it is worked out from the last paybill payment, and the
 // page says so.
 //
+// A line we do not have (Hassan 23 Dec: "a catch for new-paybill payers") is logged as not_found.
+// CBriz puts it on top of Today's Airtel checks (functions/_lib/site-catch.js there), staff dial it
+// once and Airtel's reply saves it as a client, so the next check here gives the date. The page then
+// asks for one phone number to reach them on (ask: true), also for a client with no phone on record.
+//
 // Limits: 15 checks per visitor and 8 per line per day, so the list of clients
 // cannot be read off by trying numbers. Each check is logged in
 // website_expiry_checks (created here if missing; no migration needed).
@@ -64,6 +69,10 @@ const EXPIRY = `(CASE WHEN ${EXACT} AND date(substr(c.next_renewal_date,1,10)) I
   THEN substr(c.next_renewal_date,1,10)
   ELSE NULLIF(MAX(COALESCE(${STORED},''), COALESCE(${PAID_THROUGH},'')),'') END)`;
 
+// Airtel showed no plan at the last check (CBriz ussd-check.js markNotActive).
+const NO_PLAN = `(c.customer_status = 'INACTIVE' AND COALESCE(c.reminders_pause_reason,'') LIKE 'NO_PLAN%')`;
+const NO_PHONE = `(TRIM(COALESCE(c.primary_phone,'')) = '' AND NOT EXISTS (SELECT 1 FROM customer_contacts cc WHERE cc.customer_id = c.id AND TRIM(COALESCE(cc.phone,'')) <> ''))`;
+
 const NINE = (col) => `substr(replace(replace(replace(COALESCE(${col},''),' ',''),'+',''),'-',''),-9)`;
 // Same match as the SMS bot (cbriz-sms-sender auto-reply.js customerForIdentifier).
 const MATCH_NUMERIC = `((${NINE("c.airtel_msisdn")} = ?1 AND length(replace(replace(COALESCE(c.airtel_msisdn,''),' ',''),'+','')) >= 9)
@@ -72,7 +81,7 @@ const MATCH_ACCOUNT = `(upper(COALESCE(c.airtel_account,'')) GLOB '*[0-9]*' AND 
    AND ltrim(replace(upper(trim(c.airtel_account)),'A',''),'0') = ?1)`;
 
 export function lookupSql(kind) {
-  return `SELECT ${EXPIRY} AS expiry, CASE WHEN ${EXACT} THEN 1 ELSE 0 END AS exact
+  return `SELECT ${EXPIRY} AS expiry, CASE WHEN ${EXACT} THEN 1 ELSE 0 END AS exact, ${NO_PLAN} AS no_plan, ${NO_PHONE} AS no_phone
     FROM customers c
     WHERE c.customer_status IN ('ACTIVE','INACTIVE','UNVERIFIED') AND ${kind === "NUMERIC" ? MATCH_NUMERIC : MATCH_ACCOUNT}
     ORDER BY CASE c.customer_status WHEN 'ACTIVE' THEN 0 WHEN 'INACTIVE' THEN 1 ELSE 2 END, c.id DESC
@@ -92,7 +101,10 @@ const MSG = {
     many: `You have checked many times today. Please SMS EXPIRY to ${WA} instead.`,
     fail: `Sorry, something went wrong. Please try again or SMS EXPIRY to ${WA}.`,
     notFound: (l) => `We could not find ${l}. We only hold lines that pay through Seabreeze, not all Airtel clients. Check the number on your router or on your M-Pesa message, or WhatsApp us on ${WA}.`,
-    unknown: (l) => `We do not have the end date for ${l} yet. WhatsApp us on ${WA} and we will check it with Airtel.`,
+    checking: (l) => `Welcome! ${l} is new to us, so we will ask Airtel when your plan ends. Please check here again tomorrow and the date should be ready for you.`,
+    routerNo: "Did you type your own phone number by mistake? No problem, just try again with the number of the SIM in your router.",
+    noPlan: (l) => `Airtel shows no plan on ${l} now.`,
+    unknown: (l) => `We do not have the end date for ${l} yet. We will check it with Airtel, so please look here again tomorrow, or WhatsApp us on ${WA}.`,
     active: (l, d) => `Your Airtel 5G ${l} is active until ${d}, 11:59 PM.`,
     today: (l) => `Your Airtel 5G ${l} ends today at 11:59 PM.`,
     expired: (l, d) => `Your Airtel 5G ${l} ended on ${d}.`,
@@ -107,7 +119,10 @@ const MSG = {
     many: `Umeangalia mara nyingi leo. Tafadhali tuma SMS EXPIRY kwa ${WA}.`,
     fail: `Samahani, kuna tatizo. Jaribu tena au tuma SMS EXPIRY kwa ${WA}.`,
     notFound: (l) => `Hatukupata ${l}. Tuna rekodi za wanaolipia kupitia Seabreeze tu, si wateja wote wa Airtel. Angalia namba kwenye router yako au kwenye ujumbe wa M-Pesa, au tuma WhatsApp ${WA}.`,
-    unknown: (l) => `Bado hatuna tarehe ya mwisho ya ${l}. Tuma WhatsApp ${WA} na tutaiangalia kwa Airtel.`,
+    checking: (l) => `Karibu! ${l} ni mpya kwetu, kwa hivyo tutauliza Airtel kifurushi chako kinaisha lini. Tafadhali angalia hapa tena kesho, tarehe inapaswa kuwa tayari.`,
+    routerNo: "Umeandika namba ya simu yako kwa bahati mbaya? Hakuna shida, jaribu tena na namba ya laini iliyo ndani ya router yako.",
+    noPlan: (l) => `Airtel inaonyesha ${l} haina kifurushi kwa sasa.`,
+    unknown: (l) => `Bado hatuna tarehe ya mwisho ya ${l}. Tutaiangalia kwa Airtel, tafadhali angalia hapa tena kesho, au tuma WhatsApp ${WA}.`,
     active: (l, d) => `Airtel 5G yako ${l} inafanya kazi hadi ${d}, saa 5:59 usiku.`,
     today: (l) => `Airtel 5G yako ${l} inaisha leo saa 5:59 usiku.`,
     expired: (l, d) => `Airtel 5G yako ${l} iliisha ${d}.`,
@@ -122,7 +137,10 @@ const MSG = {
     many: `Hai controllato molte volte oggi. Invia un SMS con EXPIRY al ${WA}.`,
     fail: `Spiacenti, qualcosa è andato storto. Riprova o invia un SMS con EXPIRY al ${WA}.`,
     notFound: (l) => `Non abbiamo trovato ${l}. Abbiamo solo le linee che pagano tramite Seabreeze, non tutti i clienti Airtel. Controlla il numero sul router o nel messaggio M-Pesa, oppure scrivici su WhatsApp al ${WA}.`,
-    unknown: (l) => `Non abbiamo ancora la data di scadenza di ${l}. Scrivici su WhatsApp al ${WA} e la verifichiamo con Airtel.`,
+    checking: (l) => `Benvenuto da noi! ${l} è una linea nuova per noi, quindi chiederemo ad Airtel quando scade il tuo piano. Ricontrolla qui domani: la data dovrebbe essere pronta.`,
+    routerNo: "Hai inserito per sbaglio il tuo numero di telefono? Nessun problema, riprova con il numero della SIM nel router.",
+    noPlan: (l) => `Airtel non mostra nessun piano attivo su ${l}.`,
+    unknown: (l) => `Non abbiamo ancora la data di scadenza di ${l}. La verificheremo con Airtel: ricontrolla qui domani, oppure scrivici su WhatsApp al ${WA}.`,
     active: (l, d) => `Il tuo Airtel 5G ${l} è attivo fino a ${d}, ore 23:59.`,
     today: (l) => `Il tuo Airtel 5G ${l} scade oggi alle 23:59.`,
     expired: (l, d) => `Il tuo Airtel 5G ${l} è scaduto il ${d}.`,
@@ -133,12 +151,20 @@ const MSG = {
   }
 };
 
-// Builds the answer from the looked-up row (null = not found). Pure, for tests.
-export function answer(row, ident, lang = "en", today = nairobiToday()) {
+// Builds the answer from the looked-up row (null = not found; notFiveG = staff dialled it and
+// Airtel does not know it). Pure, for tests.
+export function answer(row, ident, lang = "en", today = nairobiToday(), notFiveG = false) {
   const m = MSG[lang] || MSG.en;
   const line = ident.kind === "NUMERIC" ? "0" + ident.key : ident.key;
-  if (!row) return { status: "not_found", line, message: m.notFound(line) };
+  if (!row) return notFiveG ? { status: "not_found", line, message: m.notFound(line) }
+    : { status: "not_found", line, message: m.checking(line), note: m.routerNo, ask: true };
+  const out = dated(row, line, m, lang, today);
+  return Number(row.no_phone) === 1 ? { ...out, ask: true } : out;
+}
+
+function dated(row, line, m, lang, today) {
   const exp = String(row.expiry || "").slice(0, 10);
+  if (Number(row.no_plan) === 1 && !(exp && exp < today)) return { status: "no_plan", line, message: m.noPlan(line), renew: m.renew(line) };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(exp) || Number.isNaN(Date.parse(exp + "T12:00:00Z")))
     return { status: "unknown", line, message: m.unknown(line) };
   const days = dayDiff(exp, today);
@@ -194,7 +220,12 @@ export async function onRequestPost({ request, env }) {
 
     const key = ident.kind === "NUMERIC" ? ident.key : ident.key.replace(/^A0*/, "");
     const row = await env.DB.prepare(lookupSql(ident.kind)).bind(key).first();
-    const out = answer(row, ident, lang);
+    const notFiveG = !row && !!(await env.DB.prepare(`SELECT 1 FROM ussd_phone_checks WHERE account_key = ?1 AND state = 'NOT_5G'
+      AND received_at >= datetime('now','-60 days') LIMIT 1`).bind(ident.key).first().catch(() => null));
+    const out = answer(row, ident, lang, nairobiToday(), notFiveG);
+    // Already gave us a number for this line: do not ask again.
+    if (out.ask && await env.DB.prepare(`SELECT 1 FROM website_client_updates WHERE line_key = ?1 AND status = 'PENDING' LIMIT 1`)
+      .bind(ident.key).first().catch(() => null)) delete out.ask;
     await env.DB.prepare("INSERT INTO website_expiry_checks (client_hash, line_key, result, language) VALUES (?1, ?2, ?3, ?4)")
       .bind(clientHash, ident.key, out.status, lang).run();
     return reply(200, { ok: true, ...out });

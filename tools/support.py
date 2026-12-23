@@ -420,6 +420,14 @@ def expiry_widget():
       <div class="xc-out" id="xcOut" role="status" aria-live="polite" hidden><p class="xc-msg"></p><p class="xc-renew"></p><p class="xc-note"></p></div>
       <p class="hint" style="margin:0">We only show the date your plan ends. Your name and payments are never shown here.</p>
     </form>
+    <form class="lead xc" id="xcAsk" novalidate hidden>
+      <div><h2 class="xc-hi">Let us look after your 5G</h2><p class="hint" style="margin:4px 0 0">Leave us a number and we will remind you before your internet runs out, and be there when you need help.</p></div>
+      <label for="xc-phone">Which number can we reach you on?<input id="xc-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 0712 345 678" required maxlength="20"><span class="hint">The phone you carry with you, not the router.</span></label>
+      <label for="xc-town">Which town or county do you use your 5G in? (optional)<input id="xc-town" name="town" autocomplete="address-level2" placeholder="e.g. Malindi" maxlength="60"><span class="hint">So we know who is nearest when you need a hand.</span></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn btn-sun" type="submit">Keep me reminded</button>
+      <p class="xc-got" role="status" aria-live="polite" hidden></p>
+    </form>
     <h2 class="xc-or">Or ask us on WhatsApp</h2>'''
 
 def widget(kind):
