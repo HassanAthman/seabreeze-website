@@ -70,7 +70,8 @@ const EXPIRY = `(CASE WHEN ${EXACT} AND date(substr(c.next_renewal_date,1,10)) I
 const PAID_AHEAD = `(EXISTS (SELECT 1 FROM owner_notes n WHERE n.customer_id = c.id AND n.kind = 'PREPAID_OWED'
     AND n.status = 'OPEN' AND n.owed_loads > 0)
   OR EXISTS (SELECT 1 FROM mpesa_payments pa WHERE pa.customer_id = c.id AND pa.processing_status IN ('MATCHED','EARLY_RENEWAL','NEW_CUSTOMER')
-    AND pa.trans_amount >= 5299 AND date(substr(pa.calculated_next_renewal,1,10)) > date(substr(c.next_renewal_date,1,10),'+5 days')))`;
+    AND (pa.trans_amount BETWEEN 5299 AND 5500 OR pa.trans_amount BETWEEN 9899 AND 10100 OR pa.trans_amount BETWEEN 7999 AND 8200 OR pa.trans_amount BETWEEN 14899 AND 15100)
+    AND date(substr(pa.calculated_next_renewal,1,10)) > date(substr(c.next_renewal_date,1,10),'+5 days')))`;
 
 const NINE = (col) => `substr(replace(replace(replace(COALESCE(${col},''),' ',''),'+',''),'-',''),-9)`;
 // Same match as the SMS bot (cbriz-sms-sender auto-reply.js customerForIdentifier).
