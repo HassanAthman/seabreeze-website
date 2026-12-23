@@ -1381,12 +1381,5 @@
  "Type your 5G number": "Andika namba yako ya 5G",
  "Calling from Safaricom? <a href=\"tel:+254720499691\">Call 0720 499 691</a>.": "Unapiga kutoka Safaricom? <a href=\"tel:+254720499691\">Piga 0720 499 691</a>.",
  "Unlimited home WiFi from KES 1,999 a month. Renew with M-Pesa on Paybill <b>4129691</b>, Account = your 5G number. We remind you before it runs out.": "WiFi ya nyumbani bila kikomo kuanzia KES 1,999 kwa mwezi. Lipia kwa M-Pesa kupitia Paybill <b>4129691</b>, Account = namba yako ya 5G. Tunakukumbusha kabla haijaisha.",
- "<b>Check my expiry date</b><span>Type your 5G number</span>": "<b>Angalia tarehe yangu ya mwisho</b><span>Andika namba yako ya 5G</span>",
- "Let us look after your 5G": "Tukusaidie kutunza 5G yako",
- "Leave us a number and we will remind you before your internet runs out, and be there when you need help.": "Tuachie namba yako, tukukumbushe kabla intaneti yako haijaisha na tuwe karibu ukihitaji msaada.",
- "Which number can we reach you on?": "Tukupate kwa namba gani?",
- "<span class=\"hint\">The phone you carry with you, not the router.</span>": "<span class=\"hint\">Simu unayotembea nayo, si ya router.</span>",
- "Which town or county do you use your 5G in? (optional)": "Unatumia 5G yako mji au kaunti gani? (si lazima)",
- "<span class=\"hint\">So we know who is nearest when you need a hand.</span>": "<span class=\"hint\">Tujue aliye karibu nawe ukihitaji msaada.</span>",
- "Keep me reminded": "Nikumbusheni"
+ "<b>Check my expiry date</b><span>Type your 5G number</span>": "<b>Angalia tarehe yangu ya mwisho</b><span>Andika namba yako ya 5G</span>"
 }

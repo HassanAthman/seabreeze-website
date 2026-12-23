@@ -1383,12 +1383,5 @@
  "Type your 5G number": "Scrivi il tuo numero 5G",
  "Calling from Safaricom? <a href=\"tel:+254720499691\">Call 0720 499 691</a>.": "Chiami da Safaricom? <a href=\"tel:+254720499691\">Chiama lo 0720 499 691</a>.",
  "Unlimited home WiFi from KES 1,999 a month. Renew with M-Pesa on Paybill <b>4129691</b>, Account = your 5G number. We remind you before it runs out.": "WiFi illimitato a casa da KES 1,999 al mese. Rinnova con M-Pesa sul Paybill <b>4129691</b>, Account = il tuo numero 5G. Ti avvisiamo prima della scadenza.",
- "<b>Check my expiry date</b><span>Type your 5G number</span>": "<b>Verifica la mia scadenza</b><span>Scrivi il tuo numero 5G</span>",
- "Let us look after your 5G": "Ci prendiamo cura del tuo 5G",
- "Leave us a number and we will remind you before your internet runs out, and be there when you need help.": "Lasciaci un numero: ti avviseremo prima che finisca internet e ci saremo quando ti serve aiuto.",
- "Which number can we reach you on?": "A quale numero possiamo contattarti?",
- "<span class=\"hint\">The phone you carry with you, not the router.</span>": "<span class=\"hint\">Il telefono che porti con te, non il router.</span>",
- "Which town or county do you use your 5G in? (optional)": "In quale città o contea usi il tuo 5G? (facoltativo)",
- "<span class=\"hint\">So we know who is nearest when you need a hand.</span>": "<span class=\"hint\">Così sappiamo chi è più vicino quando ti serve una mano.</span>",
- "Keep me reminded": "Avvisatemi"
+ "<b>Check my expiry date</b><span>Type your 5G number</span>": "<b>Verifica la mia scadenza</b><span>Scrivi il tuo numero 5G</span>"
 }

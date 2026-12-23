@@ -8,12 +8,12 @@
 // (renewal_monitor_settings.website_update_alert_phones) through sms_outbox, which
 // cbriz-sms-sender sends between 08:00 and 20:00 Kenya time.
 //
-// The expiry check page (/support/check-expiry/) asks a visitor for a phone, and the town if they like, and posts it here
+// The expiry check page (/support/check-expiry/) asks a visitor for a phone and posts it here
 // with from: "expiry" (Hassan 23 Dec). No name is needed: staff add the registered name from Airtel.
 // For a line CBriz does not have, Airtel's USSD reply then saves the client with this phone
 // (cbriz-dashboard functions/_lib/site-catch.js), without an approval.
 //
-// Body: { from, town, line, name, phone, alt_phone, expiry, note, lang, website (honeypot) }
+// Body: { from, line, name, phone, alt_phone, expiry, note, lang, website (honeypot) }
 
 const MAX_PER_CLIENT_PER_DAY = 6;
 const MAX_PER_LINE_PER_DAY = 3;
@@ -79,7 +79,7 @@ const MSG = {
     name: "Please enter your full name.",
     phone: "Please enter a valid Kenyan phone number for SMS, e.g. 0712 345 678.",
     own: "That is the router number. Please give a phone you carry with you.",
-    got: "Thank you, we are glad to have you! We will remind you before your plan ends, and we are one message away if you ever need help.",
+    got: "Got it, thank you! We will remind you before your plan ends, so your internet never surprises you.",
     alt: "The other phone number is not valid. Check it or leave it empty.",
     expiry: "Please pick a real date for when your plan ends, or leave it empty.",
     busy: "Sorry, this is not available right now. Please WhatsApp 0734 782 203.",
@@ -93,7 +93,7 @@ const MSG = {
     name: "Tafadhali andika jina lako kamili.",
     phone: "Tafadhali andika namba sahihi ya simu ya Kenya ya kupokea SMS, mfano 0712 345 678.",
     own: "Hiyo ni namba ya router. Tafadhali andika namba ya simu unayotembea nayo.",
-    got: "Asante, tunafurahi kuwa nawe! Tutakukumbusha kabla kifurushi chako hakijaisha, na ukihitaji msaada tutumie ujumbe tu.",
+    got: "Tumeipata, asante! Tutakukumbusha kabla kifurushi chako hakijaisha, ili intaneti isikukatikie ghafla.",
     alt: "Namba ya simu nyingine si sahihi. Iangalie au iache wazi.",
     expiry: "Tafadhali chagua tarehe sahihi kifurushi chako kinapoisha, au iache wazi.",
     busy: "Samahani, huduma hii haipatikani sasa. Tafadhali tuma WhatsApp 0734 782 203.",
@@ -107,7 +107,7 @@ const MSG = {
     name: "Inserisci il tuo nome e cognome.",
     phone: "Inserisci un numero di telefono keniota valido per gli SMS, es. 0712 345 678.",
     own: "Questo è il numero del router. Inserisci un telefono che porti con te.",
-    got: "Grazie, siamo felici di averti con noi! Ti avviseremo prima della scadenza del piano e, se ti serve aiuto, basta un messaggio.",
+    got: "Perfetto, grazie! Ti avviseremo prima della scadenza del piano, così internet non ti lascia mai a sorpresa.",
     alt: "L'altro numero di telefono non è valido. Controllalo o lascialo vuoto.",
     expiry: "Scegli una data valida di scadenza del piano, o lascia vuoto.",
     busy: "Spiacenti, il servizio non è disponibile ora. Scrivici su WhatsApp al 0734 782 203.",
@@ -138,9 +138,7 @@ export async function onRequestPost({ request, env }) {
   const altRaw = text(b.alt_phone, 20);
   const alt = altRaw ? normalizeKenyanPhone(altRaw) : null;
   const expiry = text(b.expiry, 10);
-  // The town goes in the note as "Town: Malindi"; CBriz reads it back from there.
-  const town = fromExpiry ? text(b.town, 60) : "";
-  const note = town ? `Town: ${town}` : text(b.note, 300);
+  const note = text(b.note, 300);
 
   if (!ident) return reply(400, { error: m.line });
   if (!fromExpiry && name.length < 3) return reply(400, { error: m.name });
@@ -196,7 +194,7 @@ export async function onRequestPost({ request, env }) {
             OR UPPER(TRIM(COALESCE(airtel_account,''))) = ?1) LIMIT 1`).bind(ident.key).first();
         const who = known ? `existing client #${known.id}` : "NEW line, not in CBriz";
         const message = fromExpiry && !known
-          ? `CBriz: ${line} was checked on the website and is NEW to us. Reach them on 0${phone.slice(3)}${town ? ` (${town.slice(0, 25)})` : ""}. Dial it in Today's Airtel checks and CBriz saves the client.`
+          ? `CBriz: ${line} was checked on the website and is NEW to us. Reach them on 0${phone.slice(3)}. Dial it in Today's Airtel checks and CBriz saves the client.`
           : `CBriz website update ${ref}: ${name || "no name given"}, line ${line} (${who}), SMS phone 0${phone.slice(3)}.` +
           ` Verify, then approve in CBriz > Website Approvals.`;
         for (const to of phones) {

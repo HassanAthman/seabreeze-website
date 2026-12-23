@@ -698,10 +698,19 @@ html.xmas-full .xmas-bar{background:linear-gradient(90deg,#8f1d22,#a8262c 50%,#1
 .xc-active{border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 10%,var(--bg))}
 .xc-today,.xc-expired,.xc-no_plan{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--bg))}
 .xc-error,.xc-not_found,.xc-unknown{border-color:var(--line)}
-form.xc[hidden],.xc-got[hidden]{display:none}
-.xc+.xc{margin-top:14px}
-.xc-hi{font-size:1.2rem;margin:0}
-.xc-got{margin:0;font-weight:600}
+.xc-chat{display:grid;gap:10px;margin-top:18px}
+.xc-chat[hidden]{display:none}
+.xc-bub{max-width:88%;margin:0;padding:11px 15px;border-radius:18px;justify-self:start;border:1px solid var(--line);border-bottom-left-radius:5px;background:var(--surface);animation:xcin .3s ease-out}
+.xc-me{justify-self:end;border-color:transparent;border-radius:18px 18px 5px 18px;background:var(--sea);color:#fff}
+.xc-reply{display:grid;gap:8px;margin:0}
+.xc-row{display:flex;gap:8px}
+.xc-row input,.xc-reply textarea{font:inherit;flex:1;min-width:0;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.xc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.xc-chips button{font:inherit;font-weight:600;padding:10px 15px;border-radius:999px;border:1.5px solid var(--sea);background:var(--surface);color:var(--ink);cursor:pointer}
+.xc-skip{font:inherit;justify-self:start;padding:6px 2px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer}
+.xc-err{margin:0;font-weight:600}
+@keyframes xcin{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.xc-bub{animation:none}}
 .xc-or{font-size:1.15rem;margin-top:8px}
 
 /* Quick check in the hero, and the bar at the bottom of phones: renew, expiry, new 5G, WhatsApp. */
