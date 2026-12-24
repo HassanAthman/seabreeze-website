@@ -75,6 +75,7 @@ export async function onRequestGet({ params, env }) {
     period = `${prettyDay(r.period_from)} to ${prettyDay(r.period_to)} (ends 23:59)`;
     if (r.is_advance) period += `<div class="words">Paid in advance: starts when the current plan ends.</div>`;
   } else if (r.lead_id) period = "30 days from the day the router is connected";
+  const fee = r.lead_id && r.install_fee > 0 && r.install_fee < r.amount ? Number(r.install_fee) : 0;
   const rows = [
     // A company or another person the client asked for, with their KRA PIN (Hassan 23 Dec 2026).
     // The 5G client is named too, because the M-Pesa payment came from them.
@@ -82,6 +83,8 @@ export async function onRequestGet({ params, env }) {
     r.payer_pin ? ["Payer's KRA PIN", `<b>${esc(r.payer_pin)}</b>`] : null,
     r.client_name ? ["5G client", esc(r.client_name)] : null,
     ["For", esc(r.service)],
+    // Hassan 24 Dec 2026: a new client's installation fee is shown apart from the plan. Staff enter the fee.
+    ...(fee ? [["Installation fee", `KES ${kes(fee)}`], ["Internet plan", `KES ${kes(r.amount - fee)}`]] : []),
     period ? ["Service period", period] : null,
     ...(r.paid_by
       ? [["Paid by", esc(PAID_BY[r.paid_by] || r.paid_by)], r.mpesa_code ? [REF_LABEL[r.paid_by] || "Reference", `<b>${esc(r.mpesa_code)}</b>`] : null]
