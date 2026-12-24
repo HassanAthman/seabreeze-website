@@ -86,8 +86,11 @@ def shared(html, path="/"):
         html = re.sub(r'<!--foot-->.*?<!--/foot-->', lambda m: footer_html(), html, flags=re.S)
     else:
         html = re.sub(r'<div>Head office: Malindi.*?</nav></div>', lambda m: footer_html(), html, flags=re.S)
+    # the "Ask us" chat, on every page that has the WhatsApp button
+    if 'class="wa"' in html and "/chat.js" not in html:
+        html = html.replace("</body>", '<script src="/chat.js" defer></script>\n</body>', 1)
     # bust browser caches when the stylesheet or script changes, so new pages never show with old styles
-    for asset in ("styles.css", "app.js", "support.js", "guide3d.js", "tv3d.js", "expiry.js"):
+    for asset in ("styles.css", "app.js", "support.js", "guide3d.js", "tv3d.js", "expiry.js", "chat.js"):
         v = hashlib.md5((PUB / asset).read_bytes()).hexdigest()[:8]
         html = re.sub(rf'(["\'])/{re.escape(asset)}(\?v=\w+)?\1', lambda m: f'{m.group(1)}/{asset}?v={v}{m.group(1)}', html)
     html = re.sub(r'<!--smsans-->.*?<!--/smsans-->', lambda m: "<!--smsans-->" + sms_band() + "<!--/smsans-->", html, flags=re.S)
