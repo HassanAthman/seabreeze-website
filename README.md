@@ -34,6 +34,10 @@ If Cloudflare shows "This project is disconnected from your Git account", reinst
 
 `/update-details/` (also `/sw/` and `/it/`) posts to `functions/api/update-details.js`, which saves the client's line, name and SMS phone in `website_client_updates` (cbriz-dashboard `migrations/012_website_client_updates.sql`, run it in the D1 console first) and queues an SMS alert to 0782 998 842 and 0734 782 203 (setting `website_update_alert_phones`) through `sms_outbox`. Nothing in the client database changes until staff approve it in CBriz > Website Approvals. A link `?line=0712345678` pre-fills the line.
 
+## "Ask us" chat
+
+Every page has a chat (`public/chat.js`, added by `tools/pages.py`). It posts to `functions/api/chat.js`; the questions it knows and what it says, in English, Kiswahili and Italian, are in `functions/lib/chat-answers.js`. It uses no AI service, so it costs nothing per question. **When a price, offer or rule changes on the site, change it there too.** After its own answers it uses the ones approved in CBriz > Client Questions. The end date of a line comes from `/api/check-expiry`. Anything else becomes a message to the team: a support ticket (channel `WEBSITE`) in CBriz. Questions it could not answer are kept in `website_chat` without phone numbers. Tests: `node --test tests/chat.test.mjs`.
+
 ## Domain
 
 Old or guessed addresses (for example `/airtel-5g/`, `/contact-us`, upper-case town links) are redirected to the right page in `functions/_middleware.js`, which also makes `/404` answer with a real 404. Add new redirects there, not in a `_redirects` file: Cloudflare ignores `_redirects` when Functions run.
