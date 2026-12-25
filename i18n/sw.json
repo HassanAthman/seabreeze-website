@@ -1381,5 +1381,13 @@
  "Type your 5G number": "Andika namba yako ya 5G",
  "Calling from Safaricom? <a href=\"tel:+254720499691\">Call 0720 499 691</a>.": "Unapiga kutoka Safaricom? <a href=\"tel:+254720499691\">Piga 0720 499 691</a>.",
  "Unlimited home WiFi from KES 1,999 a month. Renew with M-Pesa on Paybill <b>4129691</b>, Account = your 5G number. We remind you before it runs out.": "WiFi ya nyumbani bila kikomo kuanzia KES 1,999 kwa mwezi. Lipia kwa M-Pesa kupitia Paybill <b>4129691</b>, Account = namba yako ya 5G. Tunakukumbusha kabla haijaisha.",
- "<b>Check my expiry date</b><span>Type your 5G number</span>": "<b>Angalia tarehe yangu ya mwisho</b><span>Andika namba yako ya 5G</span>"
+ "<b>Check my expiry date</b><span>Type your 5G number</span>": "<b>Angalia tarehe yangu ya mwisho</b><span>Andika namba yako ya 5G</span>",
+ "Check the name, enter your PIN and send": "Angalia jina, weka PIN yako na utume",
+ "M-Pesa must show SEABREEZE DATA VENTURES. Any other name: do not pay. You get an SMS when your line is renewed.": "M-Pesa lazima ionyeshe SEABREEZE DATA VENTURES. Jina lingine lolote: usilipe. Utapata SMS line yako ikirenewiwa.",
+ "Six rules that keep your money safe.": "Sheria sita za kulinda pesa yako.",
+ "M-Pesa shows SEABREEZE DATA VENTURES": "M-Pesa inaonyesha SEABREEZE DATA VENTURES",
+ "Check the name before you enter your PIN. Any other name: do not pay.": "Angalia jina kabla ya kuweka PIN yako. Jina lingine lolote: usilipe.",
+ "Our SMS come from CBriz Data": "SMS zetu zinatoka CBriz Data",
+ "CBriz Data is the SMS name of Seabreeze Data Ventures Ltd, an authorised Airtel partner.": "CBriz Data ni jina la SMS la Seabreeze Data Ventures Ltd, mshirika aliyeidhinishwa wa Airtel.",
+ "Not sure yet? Start with KES 500 through <a href=\"../lipa-mdogo-mdogo/\">Lipa Mdogo Mdogo</a> and see our SMS confirm it. You can also <a href=\"https://g.page/r/CdZAXhoetNPQECE/review\" target=\"_blank\" rel=\"noopener\">find us on Google</a>.": "Bado una shaka? Anza na KES 500 kupitia <a href=\"../lipa-mdogo-mdogo/\">Lipa Mdogo Mdogo</a> uone SMS yetu ikithibitisha. Unaweza pia <a href=\"https://g.page/r/CdZAXhoetNPQECE/review\" target=\"_blank\" rel=\"noopener\">kutupata kwenye Google</a>."
 }

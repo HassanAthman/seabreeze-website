@@ -124,8 +124,8 @@ G["renew-paybill"] = dict(
         ("Enter the business number", "Type <b>4129691</b>.", mpesa("Business no.", inp="4129691")),
         ("Enter your Airtel 5G number as the account", "For example 0101234567.", mpesa("Account no.", inp="0101234567")),
         ("Enter the amount", "KES 1,999 for 15 Mbps or KES 2,999 for 40 Mbps.", mpesa("Amount", inp="1999")),
-        ("Enter your PIN and send", "You get an SMS when your line is renewed.",
-         mpesa("Pay KES 1,999 to", ["SEABREEZE", "Acc 0101234567", "Enter PIN"], inp="****")),
+        ("Check the name, enter your PIN and send", "M-Pesa must show SEABREEZE DATA VENTURES. Any other name: do not pay. You get an SMS when your line is renewed.",
+         mpesa("Pay KES 1,999 to", ["SEABREEZE DATA", "VENTURES", "Acc 0101234567", "Enter PIN"], inp="****")),
     ],
     done="Your internet comes back within minutes.",
     tip='Short of the full amount? <a href="../lipa-mdogo-mdogo/">Pay in small amounts</a>.',
@@ -278,13 +278,16 @@ G["sms-reminders"] = dict(
 
 G["stay-safe"] = dict(
     title="Stay safe from fraud", icon="shield", topic="account", minutes=1,
-    summary="Four rules that keep your money safe.",
+    summary="Six rules that keep your money safe.",
     steps=[
         ("We never ask for your M-Pesa PIN", "Never share it with anyone.", ico("lock")),
         ("Our only paybill is 4129691", "Do not pay to any other number.", ico("wallet")),
+        ("M-Pesa shows SEABREEZE DATA VENTURES", "Check the name before you enter your PIN. Any other name: do not pay.", ico("check")),
+        ("Our SMS come from CBriz Data", "CBriz Data is the SMS name of Seabreeze Data Ventures Ltd, an authorised Airtel partner.", ico("msg")),
         ("Never pay an installer in cash", "Airtel installation is paid through Airtel.", ico("cash")),
         ("Our only numbers", "0782 998 842 and 0734 782 203.", ico("phone")),
     ],
+    tip='Not sure yet? Start with KES 500 through <a href="../lipa-mdogo-mdogo/">Lipa Mdogo Mdogo</a> and see our SMS confirm it. You can also <a href="https://g.page/r/CdZAXhoetNPQECE/review" target="_blank" rel="noopener">find us on Google</a>.',
 )
 
 G["sms-answers"] = dict(
