@@ -19,9 +19,9 @@ const reply = (status, body) => new Response(JSON.stringify(body), { status, hea
 const clean = (v, max) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max) : "");
 
 const ERR = {
-  en: { phone: "Please type a Kenyan phone number, e.g. 0712 345 678.", message: "Please tell us how we can help.", many: "We have your messages from today. For anything urgent, please WhatsApp 0734 782 203.", fail: "Sorry, that did not go through. Please try again, or WhatsApp 0734 782 203." },
-  sw: { phone: "Tafadhali andika namba ya simu ya Kenya, mfano 0712 345 678.", message: "Tafadhali tuambie tukusaidie vipi.", many: "Tumepata ujumbe wako wa leo. Kwa jambo la haraka, tuma WhatsApp 0734 782 203.", fail: "Samahani, haikutumwa. Jaribu tena, au tuma WhatsApp 0734 782 203." },
-  it: { phone: "Scrivi un numero di telefono keniano, es. 0712 345 678.", message: "Dicci come possiamo aiutarti.", many: "Abbiamo ricevuto i tuoi messaggi di oggi. Per urgenze scrivi su WhatsApp 0734 782 203.", fail: "Spiacenti, non è stato inviato. Riprova o scrivi su WhatsApp 0734 782 203." }
+  en: { phone: "Please type a Kenyan phone number, e.g. 0712 345 678.", message: "Please tell us how we can help.", many: "We have your messages from today. We will answer them, no need to send again. For anything urgent, email support@seabreezedata.co.ke.", fail: "Sorry, that did not go through. Please try again, or email support@seabreezedata.co.ke." },
+  sw: { phone: "Tafadhali andika namba ya simu ya Kenya, mfano 0712 345 678.", message: "Tafadhali tuambie tukusaidie vipi.", many: "Tumepata ujumbe wako wa leo. Tutaujibu, huhitaji kutuma tena. Kwa jambo la haraka, tuma email support@seabreezedata.co.ke.", fail: "Samahani, haikutumwa. Jaribu tena, au tuma email support@seabreezedata.co.ke." },
+  it: { phone: "Scrivi un numero di telefono keniano, es. 0712 345 678.", message: "Dicci come possiamo aiutarti.", many: "Abbiamo ricevuto i tuoi messaggi di oggi. Risponderemo, non serve inviarli di nuovo. Per urgenze scrivi a support@seabreezedata.co.ke.", fail: "Spiacenti, non è stato inviato. Riprova, oppure scrivi a support@seabreezedata.co.ke." }
 };
 const SAVED = {
   en: (no) => `Thank you, we have your message. Your ticket is ${no}.`,

@@ -35,7 +35,7 @@ const ALIASES = {
   "/get-5g": "/get-airtel-5g/",
   "/apply": "/get-airtel-5g/",
   "/coverage-areas": "/coverage/",
-  "/help": "/support/",
+  "/help": "/support/#ask",   // the help link in our SMS: opens the chat (Hassan 26 Dec 2026)
   "/expiry": "/support/check-expiry/",
   "/check-expiry": "/support/check-expiry/",
   "/expiry-date": "/support/check-expiry/",

@@ -100,3 +100,19 @@ test("a message becomes one ticket, three a day, for the right client", async ()
   assert.equal((await call({ message: "Four", phone: "0722000222" })).status, 429);
   assert.equal((await call({ message: "Bot", phone: "0722000222", website: "x" })).status, 400);
 });
+test("help on the site is automatic: numbers to call or WhatsApp are not the way in", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const root = new URL("../public/", import.meta.url), bad = [], unknown = new Set();
+  for (const f of readdirSync(root, { recursive: true }).map(String).filter((x) => x.endsWith(".html"))) {
+    const html = readFileSync(new URL(f, root), "utf8");
+    for (const m of html.matchAll(/#ask=([A-Z_]+)/g)) if (!INTENTS.includes(m[1])) unknown.add(m[1]);
+    if (/(^|\/)contact\//.test(f)) continue;
+    if (/wa\.me|href="tel:/.test(html)) bad.push(f);
+  }
+  assert.deepEqual(bad, []); assert.deepEqual([...unknown], []);
+  const { onRequest } = await import("../functions/_middleware.js");
+  for (const [from, to] of [["/help", "/support/#ask"], ["/sw/help", "/sw/support/#ask"]]) {
+    const r = await onRequest({ request: new Request("https://seabreezedata.co.ke" + from), next: () => new Response("") });
+    assert.equal(r.headers.get("Location"), "https://seabreezedata.co.ke" + to);
+  }
+});

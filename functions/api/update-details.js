@@ -82,9 +82,9 @@ const MSG = {
     got: "Got it, thank you! We will remind you before your plan ends, so your internet never surprises you.",
     alt: "The other phone number is not valid. Check it or leave it empty.",
     expiry: "Please pick a real date for when your plan ends, or leave it empty.",
-    busy: "Sorry, this is not available right now. Please WhatsApp 0734 782 203.",
-    many: "We have received several updates for this line today. Please WhatsApp 0734 782 203 instead.",
-    fail: "Sorry, that did not save. Please try again or WhatsApp 0734 782 203.",
+    busy: "Sorry, this is not available right now. Please try again later, or email support@seabreezedata.co.ke.",
+    many: "We have received several updates for this line today. Please try again tomorrow, or email support@seabreezedata.co.ke.",
+    fail: "Sorry, that did not save. Please try again, or email support@seabreezedata.co.ke.",
     ok: (ref) => `Thank you. We received your details (ref ${ref}). Our office will check them and update your record, usually within one working day.`
   },
   sw: {
@@ -96,9 +96,9 @@ const MSG = {
     got: "Tumeipata, asante! Tutakukumbusha kabla kifurushi chako hakijaisha, ili intaneti isikukatikie ghafla.",
     alt: "Namba ya simu nyingine si sahihi. Iangalie au iache wazi.",
     expiry: "Tafadhali chagua tarehe sahihi kifurushi chako kinapoisha, au iache wazi.",
-    busy: "Samahani, huduma hii haipatikani sasa. Tafadhali tuma WhatsApp 0734 782 203.",
-    many: "Tumepokea mabadiliko kadhaa ya laini hii leo. Tafadhali tuma WhatsApp 0734 782 203.",
-    fail: "Samahani, haikuhifadhiwa. Jaribu tena au tuma WhatsApp 0734 782 203.",
+    busy: "Samahani, huduma hii haipatikani sasa. Jaribu tena baadaye, au tuma email support@seabreezedata.co.ke.",
+    many: "Tumepokea mabadiliko kadhaa ya laini hii leo. Jaribu tena kesho, au tuma email support@seabreezedata.co.ke.",
+    fail: "Samahani, haikuhifadhiwa. Jaribu tena, au tuma email support@seabreezedata.co.ke.",
     ok: (ref) => `Asante. Tumepokea taarifa zako (namba ${ref}). Ofisi yetu itazikagua na kusasisha rekodi yako, kwa kawaida ndani ya siku moja ya kazi.`
   },
   it: {
@@ -110,9 +110,9 @@ const MSG = {
     got: "Perfetto, grazie! Ti avviseremo prima della scadenza del piano, così internet non ti lascia mai a sorpresa.",
     alt: "L'altro numero di telefono non è valido. Controllalo o lascialo vuoto.",
     expiry: "Scegli una data valida di scadenza del piano, o lascia vuoto.",
-    busy: "Spiacenti, il servizio non è disponibile ora. Scrivici su WhatsApp al 0734 782 203.",
-    many: "Oggi abbiamo già ricevuto diversi aggiornamenti per questa linea. Scrivici su WhatsApp al 0734 782 203.",
-    fail: "Spiacenti, non è stato salvato. Riprova o scrivici su WhatsApp al 0734 782 203.",
+    busy: "Spiacenti, il servizio non è disponibile ora. Riprova più tardi, oppure scrivi a support@seabreezedata.co.ke.",
+    many: "Oggi abbiamo già ricevuto diversi aggiornamenti per questa linea. Riprova domani, oppure scrivi a support@seabreezedata.co.ke.",
+    fail: "Spiacenti, non è stato salvato. Riprova, oppure scrivi a support@seabreezedata.co.ke.",
     ok: (ref) => `Grazie. Abbiamo ricevuto i tuoi dati (rif. ${ref}). Il nostro ufficio li verificherà e aggiornerà la tua scheda, di solito entro un giorno lavorativo.`
   }
 };

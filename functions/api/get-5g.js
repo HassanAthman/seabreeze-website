@@ -76,7 +76,7 @@ export async function onRequestPost({ request, env }) {
   if (![15, 30].includes(speed)) return reply(400, { error: "Please choose 15 Mbps or 40 Mbps." });
   if (![30, 90, 180].includes(days)) return reply(400, { error: "Please choose 30, 90 or 180 days." });
 
-  if (!env.DB) return reply(503, { error: "Sorry, this is not available right now. Please WhatsApp 0734 782 203." });
+  if (!env.DB) return reply(503, { error: "Sorry, this is not available right now. Please try again later, or email info@seabreezedata.co.ke." });
 
   const day = new Date().toISOString().slice(0, 10);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -88,14 +88,14 @@ export async function onRequestPost({ request, env }) {
     ).bind(phone).first();
     if (open) {
       return reply(200, { ok: true, ref: open.lead_ref, existing: true,
-        message: `We already have your request (${open.lead_ref}). We will call you on 0${phone.slice(3)}. To speed things up, WhatsApp 0734 782 203.` });
+        message: `We already have your request (${open.lead_ref}). We will call you on 0${phone.slice(3)}. You do not need to call or send it again.` });
     }
 
     const recent = await env.DB.prepare(
       "SELECT COUNT(*) AS n FROM new_5g_leads WHERE client_hash = ?1 AND created_at >= datetime('now','-1 day')"
     ).bind(clientHash).first();
     if (Number(recent?.n) >= MAX_PER_CLIENT_PER_DAY)
-      return reply(429, { error: "We have received several requests from this connection today. Please WhatsApp 0734 782 203 instead." });
+      return reply(429, { error: "We have received several requests from this connection today. Please try again tomorrow, or email info@seabreezedata.co.ke." });
 
     const ref = leadRef();
     const code = String(b.referral_code || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
@@ -151,6 +151,6 @@ export async function onRequestPost({ request, env }) {
     return reply(201, { ok: true, ref });
   } catch (e) {
     console.error("get-5g failed", String(e));
-    return reply(500, { error: "Sorry, that did not save. Please try again or WhatsApp 0734 782 203." });
+    return reply(500, { error: "Sorry, that did not save. Please try again, or email info@seabreezedata.co.ke." });
   }
 }

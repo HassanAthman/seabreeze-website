@@ -22,9 +22,9 @@
   var pageLang = (document.documentElement.lang||'en').slice(0,2);
   if(!steps[pageLang]) pageLang = 'en';
   var say = {
-    en: {need:'Please add your name, a phone number we can call and your town.', open:'Opening WhatsApp. If it does not open, message 0734 782 203 directly.'},
-    sw: {need:'Tafadhali weka jina lako, namba ya simu tunayoweza kupiga na mji wako.', open:'Tunafungua WhatsApp. Isipofunguka, tuma ujumbe kwa 0734 782 203 moja kwa moja.'},
-    it: {need:'Inserisci il tuo nome, un numero di telefono a cui chiamarti e la tua città.', open:'Stiamo aprendo WhatsApp. Se non si apre, scrivi direttamente allo 0734 782 203.'}
+    en: {need:'Please add your name, a phone number we can call and your town.', wait:'Sending…', net:'That did not send. Please try again, or email info@seabreezedata.co.ke.'},
+    sw: {need:'Tafadhali weka jina lako, namba ya simu tunayoweza kupiga na mji wako.', wait:'Inatumwa…', net:'Haikutumwa. Jaribu tena, au tuma email info@seabreezedata.co.ke.'},
+    it: {need:'Inserisci il tuo nome, un numero di telefono a cui chiamarti e la tua città.', wait:'Invio in corso…', net:'Non è stato inviato. Riprova, oppure scrivi a info@seabreezedata.co.ke.'}
   }[pageLang];
   var list = document.getElementById('steps');
   if(list){
@@ -82,18 +82,25 @@
   };
   function selectNum(){ var r=document.createRange(); r.selectNodeContents(document.getElementById('paybill')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }
 
-  // Lead form: opens WhatsApp with the details filled in
+  // The options of "What do you need?" in the order of the page, in English for the office whatever the page language.
+  var NEEDS = [['New Airtel 5G connection','NEW'],['Renewal help','RENEW'],['Internet TV (annual plan)','TV'],['WiFi installation or setup','WIFI'],['Airtel SIM or Airtel Money','UNKNOWN'],
+    ['WiFi accessories','UNKNOWN'],['CCTV installation or repair','UNKNOWN'],['Shujaa or sales agent recruitment','AGENT_JOB'],['Something else','UNKNOWN']];
+  // Enquiry form: becomes a support ticket in CBriz (functions/api/chat.js), so nobody has to write to a phone
   var lf = document.getElementById('leadForm');
   if(lf) lf.addEventListener('submit', function(e){
     e.preventDefault();
     var g = function(id){ return (document.getElementById(id).value||'').trim(); };
-    var m = document.getElementById('formMsg');
-    if(g('f-phone').replace(/\D/g,'').length < 9 || !g('f-name') || !g('f-town')){
-      m.hidden=false; m.textContent = say.need; return;
-    }
-    var msg = 'Hi Seabreeze, I have an enquiry.\nName: '+g('f-name')+'\nPhone: '+g('f-phone')+'\nTown: '+g('f-town')+(g('f-landmark')?'\nLandmark: '+g('f-landmark'):'')+'\nNeed: '+g('f-need')+'\nHeard about you via: '+g('f-src');
-    m.hidden=false; m.textContent = say.open;
-    window.location.href = 'https://wa.me/254734782203?text=' + encodeURIComponent(msg);
+    var m = document.getElementById('formMsg'), btn = lf.querySelector('button[type=submit]');
+    m.hidden = false;
+    if(g('f-phone').replace(/\D/g,'').length < 9 || !g('f-name') || !g('f-town')){ m.textContent = say.need; return; }
+    var need = document.getElementById('f-need').selectedIndex;
+    var msg = 'Website form: '+NEEDS[need][0]+'\nTown: '+g('f-town')+(g('f-landmark')?'\nLandmark: '+g('f-landmark'):'')+'\nHeard about us via: '+g('f-src');
+    btn.disabled = true; m.textContent = say.wait;
+    fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:msg, phone:g('f-phone'), name:g('f-name'), intent:NEEDS[need][1], lang:pageLang})})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(x){ m.textContent = x.ok ? x.j.reply : (x.j.error||say.net); if(x.ok) lf.reset(); })
+      .catch(function(){ m.textContent = say.net; })
+      .then(function(){ btn.disabled = false; });
   });
 })();
 
@@ -310,19 +317,18 @@
   });
 })();
 
-/* Phones: the four things clients come for, always one tap away. Replaces the floating WhatsApp
-   button there, which covered other buttons. */
+/* Phones: the four things clients come for, always one tap away. The fourth, "Ask us", is added by
+   chat.js. It replaces the floating button there, which covered other buttons. */
 (function(){
-  if (!document.querySelector('a.wa')) return;
+  if (!document.querySelector('.ask-btn')) return;
   var lang=(document.documentElement.lang||'en').slice(0,2), pre=(lang==='sw'||lang==='it')?'/'+lang:'';
   var q=document.querySelector('.qx'); if (q && pre) q.action=pre+'/support/check-expiry/';   // the answer in the visitor's language
-  var t={en:['Renew','My expiry','Get 5G','WhatsApp','Quick links'],sw:['Lipia','Inaisha lini','Pata 5G','WhatsApp','Viungo vya haraka'],it:['Rinnova','Scadenza','Attiva 5G','WhatsApp','Link rapidi']};
+  var t={en:['Renew','My expiry','Get 5G','Quick links'],sw:['Lipia','Inaisha lini','Pata 5G','Viungo vya haraka'],it:['Rinnova','Scadenza','Attiva 5G','Link rapidi']};
   var l=t[lang]||t.en;
   var items=[[pre+'/#renew','M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5'],
     [pre+'/support/check-expiry/','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4'],
-    [pre+'/get-airtel-5g/','M12 20h.01M8.500 16.500a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M2 9.500a15 15 0 0 1 20 0'],
-    ['https://wa.me/254734782203','M4 20l1.400-4A8 8 0 1 1 8 18.600zM9 9.500c0 3 2.500 5.500 5.500 5.500']];
-  var nav=document.createElement('nav'); nav.className='mbar'; nav.setAttribute('aria-label',l[4]);
-  nav.innerHTML=items.map(function(x,i){ return '<a href="'+x[0]+'"'+(i===3?' target="_blank" rel="noopener"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+x[1]+'"/></svg>'+l[i]+'</a>'; }).join('');
+    [pre+'/get-airtel-5g/','M12 20h.01M8.500 16.500a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M2 9.500a15 15 0 0 1 20 0']];
+  var nav=document.createElement('nav'); nav.className='mbar'; nav.setAttribute('aria-label',l[3]);
+  nav.innerHTML=items.map(function(x,i){ return '<a href="'+x[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+x[1]+'"/></svg>'+l[i]+'</a>'; }).join('');
   document.body.appendChild(nav); document.body.classList.add('has-mbar');
 })();

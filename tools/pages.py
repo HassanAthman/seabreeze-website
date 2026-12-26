@@ -86,8 +86,9 @@ def shared(html, path="/"):
         html = re.sub(r'<!--foot-->.*?<!--/foot-->', lambda m: footer_html(), html, flags=re.S)
     else:
         html = re.sub(r'<div>Head office: Malindi.*?</nav></div>', lambda m: footer_html(), html, flags=re.S)
-    # the "Ask us" chat, on every page that has the WhatsApp button
-    if 'class="wa"' in html and "/chat.js" not in html:
+    # the "Ask us" chat, on every page (its button, .wa until 26 Dec 2026, opened WhatsApp)
+    html = re.sub(r'<a class="wa"[^>]*>.*?</a>', '<a class="ask-btn" href="/support/#ask">Ask us</a>', html, flags=re.S)
+    if 'class="ask-btn"' in html and "/chat.js" not in html:
         html = html.replace("</body>", '<script src="/chat.js" defer></script>\n</body>', 1)
     # bust browser caches when the stylesheet or script changes, so new pages never show with old styles
     for asset in ("styles.css", "app.js", "support.js", "guide3d.js", "tv3d.js", "expiry.js", "chat.js"):
@@ -120,7 +121,7 @@ def county_page(slug, tpl):
     faq = [
         (f"Is Airtel 5G available in {name} County?",
          f"Our agents serve {whole}, including {join(towns[:5])}. The service runs on the Airtel network: 5G where Airtel has it and 4G, which covers most of Kenya, elsewhere."
-         " Send your estate and nearest landmark on WhatsApp and we check the Airtel signal before you pay. Airtel terms and conditions apply."),
+         " Tell us your estate and nearest landmark on this website and we check the Airtel signal before you pay. Airtel terms and conditions apply."),
         (f"How much is Airtel 5G home internet in {name} County?",
          "KES 1,999 for 15 Mbps or KES 2,999 for 40 Mbps every 30 days, with unlimited data (1,000 GB fair use). "
          "90 and 180-day plans are cheaper per month."),
@@ -130,7 +131,6 @@ def county_page(slug, tpl):
     ]
     h1_place = (f"<em>{esc(place.split(' and ')[0])}</em> and {esc(place.split(' and ')[1])} County"
                 if "title_place" in a else f"<em>{esc(name)}</em> County")
-    wa = f"https://wa.me/254734782203?text=Hi%20Seabreeze,%20I%20want%20Airtel%205G%20at%20home%20in%20{name.replace(' ', '%20')}%20County."
     url = f"{SITE}/airtel-5g/{slug}/"
 
     head_end = tpl.index("<main id=\"top\">")
@@ -157,7 +157,7 @@ def county_page(slug, tpl):
       <h1 style="margin-top:12px">Airtel 5G home internet in {h1_place}</h1>
       <p class="lead">{esc(lead)}</p>
       <div class="ctas">
-        <a class="btn btn-sun" href="{wa}" target="_blank" rel="noopener">Check coverage on WhatsApp</a>
+        <a class="btn btn-sun" href="/get-airtel-5g/">Get Airtel 5G here</a>
         <a class="btn btn-ghost" href="/renew-airtel-5g/">How to renew</a>
       </div>
     </div>
@@ -170,7 +170,7 @@ def county_page(slug, tpl):
     <h2 style="margin-top:8px">All of {esc(name)} County</h2>
     <div class="areas">{chips}</div>
     {note}
-    <p style="color:var(--muted);margin-top:12px">Your area not listed? Our agents serve anywhere in Kenya with Airtel network coverage. Send us your estate on WhatsApp and we check the Airtel signal before you pay. Airtel terms and conditions apply.</p>
+    <p style="color:var(--muted);margin-top:12px">Your area not listed? Our agents serve anywhere in Kenya with Airtel network coverage. Tell us your estate and nearest landmark on this website and we check the Airtel signal before you pay. Airtel terms and conditions apply.</p>
   </div>
 </section>
 <section style="padding-top:0">

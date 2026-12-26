@@ -6,11 +6,11 @@ Public website for Seabreeze Data Ventures Ltd (Malindi, Kenya), an authorised A
 
 | Path | Purpose |
 | --- | --- |
-| `/` | Home: renew on Paybill 4129691, offers, packages, services, coverage, enquiry form (opens WhatsApp), FAQ |
+| `/` | Home: renew on Paybill 4129691, offers, packages, services, coverage, enquiry form (becomes a support ticket), FAQ |
 | `/renew-airtel-5g/` | "How to pay Airtel 5G with M-Pesa" page for search traffic |
 | `/support/` | Help centre: searchable step-by-step guides (WiFi name and password, renewals, no internet, expiry date, safety), interactive 3D router (`guide3d.js`) and a WiFi settings phone walkthrough. Each guide has its own link, e.g. `/support/#change-wifi-password`, which opens that guide |
 | `/coverage/` | All coverage areas grouped by region (Coast, Nairobi, Rift Valley, Western), area picker and maps. The homepage shows a compact picker instead of the full list, and the footer links here instead of listing every town |
-| `/internet-tv/` | Internet TV (IPTV) annual plan, sold through WhatsApp. Kept deliberately generic until the provider's licensing is confirmed: no channel, broadcaster or league names, no logos, no prices, and a terms section (`#terms`). The hero animation is `tv3d.js`, a 15-second canvas loop with a pause button that stops off screen and for reduced motion |
+| `/internet-tv/` | Internet TV (IPTV) annual plan, sold through the chat. Kept deliberately generic until the provider's licensing is confirmed: no channel, broadcaster or league names, no logos, no prices, and a terms section (`#terms`). The hero animation is `tv3d.js`, a 15-second canvas loop with a pause button that stops off screen and for reduced motion |
 | `/about/` | About Seabreeze Data Ventures Ltd: who we are, services, promise, agents |
 | `/airtel-5g/<town>/` | One page per town where Seabreeze has agents |
 | `/update-details/` | Clients send their 5G line, name and SMS phone; staff verify and approve in CBriz > Website Approvals |
@@ -36,7 +36,7 @@ If Cloudflare shows "This project is disconnected from your Git account", reinst
 
 ## "Ask us" chat
 
-Every page has a chat (`public/chat.js`, added by `tools/pages.py`). It posts to `functions/api/chat.js`; the questions it knows and what it says, in English, Kiswahili and Italian, are in `functions/lib/chat-answers.js`. It uses no AI service, so it costs nothing per question. **When a price, offer or rule changes on the site, change it there too.** After its own answers it uses the ones approved in CBriz > Client Questions. The end date of a line comes from `/api/check-expiry`. Anything else becomes a message to the team: a support ticket (channel `WEBSITE`) in CBriz. Questions it could not answer are kept in `website_chat` without phone numbers. Tests: `node --test tests/chat.test.mjs`.
+Every page has a chat (`public/chat.js`, added by `tools/pages.py`). It is where every help button leads: any link to `/support/#ask` opens it on the spot, `/support/#ask=PAID` starts on that answer (names are the keys of `ANSWERS`), and SMS use the short link `seabreezedata.co.ke/help`. **Do not put a phone or WhatsApp number on a page as the way to get help** (Hassan, 26 Dec 2026): numbers to call are only on Contact, the safety guide, the legal pages and the new-connection steps, where we call the client. 0734 782 203 also stays next to the SMS words (EXPIRY, PAID, STOP...), which the bot answers by itself. It posts to `functions/api/chat.js`; the questions it knows and what it says, in English, Kiswahili and Italian, are in `functions/lib/chat-answers.js`. It uses no AI service, so it costs nothing per question. **When a price, offer or rule changes on the site, change it there too.** After its own answers it uses the ones approved in CBriz > Client Questions. The end date of a line comes from `/api/check-expiry`. Anything else becomes a message to the team: a support ticket (channel `WEBSITE`) in CBriz. Questions it could not answer are kept in `website_chat` without phone numbers. Tests: `node --test tests/chat.test.mjs`.
 
 ## Domain
 
