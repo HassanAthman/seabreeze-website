@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=fe5aaa21">
+<link rel="stylesheet" href="/styles.css?v=fe7063d5">
 </head>
 <body>
 <header class="top">
@@ -47,7 +47,7 @@
     <h1 style="margin-top:8px">Aggiorna i tuoi dati Airtel 5G</h1>
     <p style="margin:12px 0 18px">Cliente nuovo o già nostro? Inviaci il numero della linea Airtel 5G del tuo router e il telefono su cui vuoi ricevere i nostri SMS. Mandiamo un promemoria prima della scadenza del piano e un SMS di ringraziamento dopo ogni pagamento, quindi il numero giusto è importante.</p>
     <form class="lead" id="upForm" novalidate>
-      <label for="u-line">Numero della linea Airtel 5G (numero del router)<input id="u-line" name="line" inputmode="tel" autocomplete="off" placeholder="e.g. 0712 345 678" required maxlength="30"><span class="hint">Il numero della SIM dentro il router. È anche il numero di conto per la Paybill. Non sei sicuro? Chiedicelo su WhatsApp.</span></label>
+      <label for="u-line">Numero della linea Airtel 5G (numero del router)<input id="u-line" name="line" inputmode="tel" autocomplete="off" placeholder="e.g. 0712 345 678" required maxlength="30"><span class="hint">Il numero della SIM nel router. È anche il tuo numero di conto Paybill. Non sei sicuro? Lo trovi anche nel messaggio M-Pesa del tuo ultimo pagamento.</span></label>
       <label for="u-name">Nome e cognome<input id="u-name" name="name" autocomplete="name" required maxlength="120"></label>
       <label for="u-phone">Numero di telefono per gli SMS<input id="u-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 0712 345 678" required><span class="hint">Il tuo telefono, non il router. Safaricom o Airtel, 07…, 01… o 254…</span></label>
       <label for="u-alt">Un altro numero di telefono (facoltativo)<input id="u-alt" name="alt_phone" inputmode="tel" placeholder="e.g. 0733 123 456"><span class="hint">Chiamiamo questo se non riusciamo a raggiungerti.</span></label>
@@ -58,7 +58,7 @@
       <button class="btn btn-sun" type="submit">Invia i miei dati</button>
       <p id="upMsg" role="status" aria-live="polite" style="margin:0;font-weight:600"></p>
     </form>
-    <p class="hint" style="margin-top:16px">Vuoi ricevere o non ricevere più le offerte via SMS? Usa il <a href="/it/sms/">modulo preferenze SMS</a>. Domande: WhatsApp 0734 782 203 o email <a href="mailto:support@seabreezedata.co.ke">support@seabreezedata.co.ke</a>.</p>
+    <p class="hint" style="margin-top:16px">Vuoi fermare o ricevere le offerte SMS? Usa il <a href="/it/sms/">modulo preferenze SMS</a>. Domande: <a href="/it/support/#ask">chiedi qui</a> o scrivi a <a href="mailto:support@seabreezedata.co.ke">support@seabreezedata.co.ke</a>.</p>
   </div>
 </section>
 </main>
@@ -76,8 +76,8 @@
     var btn=f.querySelector('button');btn.disabled=true;msg.textContent='Invio…';
     fetch('/api/update-details',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})
     .then(function(res){return res.json().catch(function(){return {};}).then(function(j){return {ok:res.ok,j:j};});})
-    .then(function(x){if(x.ok){msg.textContent=x.j.message;f.reset();}else{msg.textContent=x.j.error||'Spiacenti, non è stato salvato. Riprova o scrivici su WhatsApp 0734 782 203.';}})
-    .catch(function(){msg.textContent='Nessuna connessione. Riprova o scrivici su WhatsApp 0734 782 203.';})
+    .then(function(x){if(x.ok){msg.textContent=x.j.message;f.reset();}else{msg.textContent=x.j.error||'Spiacenti, non è stato salvato. Riprova, oppure scrivi a support@seabreezedata.co.ke.';}})
+    .catch(function(){msg.textContent='Nessuna connessione. Riprova, oppure scrivi a support@seabreezedata.co.ke.';})
     .finally(function(){btn.disabled=false;});
   });
 })();
@@ -85,26 +85,26 @@
 <!--help--><section class="hc-contact" id="contact-us">
   <div class="wrap">
     <h2>Serve ancora aiuto?</h2>
-    <p class="hc-sub">Parla con una persona. Rispondiamo dalle 8 alle 22, tutti i giorni.</p>
+    <p class="hc-sub">Qui trovi la risposta in pochi secondi, giorno e notte. Non serve chiamare.</p>
     <div class="hc-ch">
-      <a class="ch ch-wa" href="https://wa.me/254734782203?text=Hi%20Seabreeze%2C%20I%20need%20help%20with%20my%20Airtel%205G." target="_blank" rel="noopener"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.8-1.3-2.3-2.3l1-1-1-2z"/></svg><b>WhatsApp</b><span>0734 782 203</span><i>Più veloce</i></a>
-      <a class="ch" href="tel:+254782998842"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Chiama</b><span>0782 998 842</span></a>
-      <a class="ch" href="tel:+254734782203"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Chiama</b><span>0734 782 203</span></a>
+      <a class="ch ch-ask" href="/it/support/#ask"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.8-1.3-2.3-2.3l1-1-1-2z"/></svg><b>Chiedi a noi</b><span>Risposte in pochi secondi</span><i>Più veloce</i></a>
+      <a class="ch" href="/it/support/sms-answers/"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Via SMS</b><span>Senza internet</span></a>
+      <a class="ch" href="/it/support/#ask=TEAM"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>Scrivi al nostro team</b><span>Ti rispondiamo noi</span></a>
       <a class="ch ch-mail" href="mailto:support@seabreezedata.co.ke"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>Email</b><span>support@seabreezedata.co.ke</span></a>
     </div>
   </div>
 </section><!--/help-->
 <footer>
   <div class="wrap">
-    <div><b class="f-name">Seabreeze Data Ventures Ltd</b> (Sea Breeze)<br>Partner autorizzato Airtel Kenya (Enterprise Solution Partner, ESP)<br>Paybill 4129691 · Chiamate 0782 998 842 · Chiamate o WhatsApp 0734 782 203<br>Email <a href="mailto:info@seabreezedata.co.ke">info@seabreezedata.co.ke</a> · Assistenza <a href="mailto:support@seabreezedata.co.ke">support@seabreezedata.co.ke</a> · Pagamenti <a href="mailto:accounts@seabreezedata.co.ke">accounts@seabreezedata.co.ke</a><br><a class="sms-foot" href="/it/sms/">SMS di promemoria e offerte: iscriviti o disiscriviti</a> · <a href="/privacy/">Privacy</a></div>
+    <div><b class="f-name">Seabreeze Data Ventures Ltd</b> (Sea Breeze)<br>Partner autorizzato Airtel Kenya (Enterprise Solution Partner, ESP)<br>Paybill 4129691 · <a href="/it/support/#ask">Chiedi a noi</a> · <a href="/it/contact/">Contatti</a><br>Email <a href="mailto:info@seabreezedata.co.ke">info@seabreezedata.co.ke</a> · Assistenza <a href="mailto:support@seabreezedata.co.ke">support@seabreezedata.co.ke</a> · Pagamenti <a href="mailto:accounts@seabreezedata.co.ke">accounts@seabreezedata.co.ke</a><br><a class="sms-foot" href="/it/sms/">SMS di promemoria e offerte: iscriviti o disiscriviti</a> · <a href="/privacy/">Privacy</a></div>
     <!--foot--><div>Sede centrale: Malindi, Contea di Kilifi. Agenti sulla Costa, a Nairobi, nella Rift Valley e nel Kenya occidentale.</div>
     <div class="fcols"><nav class="fcol" aria-label="Paga e rinnova"><b>Paga e rinnova</b><a href="/it/renew-airtel-5g/">Rinnova con il Paybill 4129691</a><a href="/it/lipa-mdogo-mdogo/">Lipa Mdogo Mdogo</a><a href="/it/get-airtel-5g/">Airtel 5G a casa tua</a><a href="/it/#get5g">Pacchetti e prezzi</a></nav><nav class="fcol" aria-label="Aiuto"><b>Aiuto</b><a href="/it/support/">Centro assistenza</a><a href="/it/support/change-wifi-password/">Cambia nome e password del WiFi</a><a href="/it/support/paid-no-internet/">Pagato ma niente internet</a><a href="/it/support/check-expiry/">Controlla la data di scadenza</a><a href="/it/update-details/">Aggiorna i tuoi dati</a><a href="/it/sms/">Promemoria SMS: iscriviti o annulla</a><a href="/it/#faq">Domande frequenti</a></nav><nav class="fcol" aria-label="Azienda"><b>Azienda</b><a href="/it/about/">Chi siamo</a><a href="/it/about/#services">I nostri servizi</a><a href="/it/internet-tv/">TV via internet</a><a href="/it/coverage/">Zone coperte</a><a href="/it/contact/">Contattaci</a><a href="/it/contact/#float">Float Airtel Money</a><a href="/it/we-are-hiring/">Assumiamo</a><a href="/privacy/">Privacy</a><a href="/terms/">Termini e avvertenze Airtel</a></nav></div>
     <p class="f-legal">I prodotti e i servizi Airtel 5G sono forniti da Airtel Kenya. Si applicano i termini e le condizioni di Airtel. Seabreeze Data Ventures Ltd è un partner autorizzato Airtel: raccogliamo i pagamenti tramite Paybill 4129691 e li versiamo interamente ad Airtel. <a href="/terms/">Termini</a></p><!--/foot-->
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/254734782203" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp, 0734 782 203">WhatsApp 0734 782 203</a>
-<script src="/app.js?v=9efdf6f5" defer></script>
-<script src="/chat.js?v=f62279e7" defer></script>
+<a class="ask-btn" href="/it/support/#ask">Chiedi a noi</a>
+<script src="/app.js?v=5cf06ba4" defer></script>
+<script src="/chat.js?v=8b13c35b" defer></script>
 </body>
 </html>

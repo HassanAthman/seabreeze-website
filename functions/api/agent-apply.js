@@ -16,20 +16,20 @@ const MAX_PER_HOUR = 20;
 
 const MSG = {
   en: { ok: "Thank you! We have your application. Our team will call you within 2 working days.",
-        dup: "We already have your number. Our team will call you. To speed things up, WhatsApp 0734 782 203.",
+        dup: "We already have your number. Our team will call you. You do not need to call or send it again.",
         name: "Please enter your full name.", phone: "Please enter a valid Kenyan phone number, e.g. 0712 345 678.",
-        where: "Please enter your county and town.", busy: "We are receiving many applications right now. Please try again in an hour or WhatsApp 0734 782 203.",
-        fail: "Sorry, that did not save. Please try again or WhatsApp 0734 782 203." },
+        where: "Please enter your county and town.", busy: "We are receiving many applications right now. Please try again in an hour.",
+        fail: "Sorry, that did not save. Please try again, or email info@seabreezedata.co.ke." },
   sw: { ok: "Asante! Tumepokea ombi lako. Timu yetu itakupigia ndani ya siku 2 za kazi.",
-        dup: "Tayari tuna namba yako. Timu yetu itakupigia. Kwa haraka zaidi, tuma WhatsApp 0734 782 203.",
+        dup: "Tayari tuna namba yako. Timu yetu itakupigia. Huhitaji kupiga simu au kutuma tena.",
         name: "Tafadhali andika jina lako kamili.", phone: "Tafadhali andika namba sahihi ya simu ya Kenya, mfano 0712 345 678.",
-        where: "Tafadhali andika kaunti na mji wako.", busy: "Tunapokea maombi mengi sasa hivi. Tafadhali jaribu tena baada ya saa moja au tuma WhatsApp 0734 782 203.",
-        fail: "Samahani, haikuhifadhiwa. Tafadhali jaribu tena au tuma WhatsApp 0734 782 203." },
+        where: "Tafadhali andika kaunti na mji wako.", busy: "Tunapokea maombi mengi sasa hivi. Tafadhali jaribu tena baada ya saa moja.",
+        fail: "Samahani, haikuhifadhiwa. Tafadhali jaribu tena, au tuma email info@seabreezedata.co.ke." },
   it: { ok: "Grazie! Abbiamo ricevuto la tua candidatura. Il nostro team ti chiamerà entro 2 giorni lavorativi.",
-        dup: "Abbiamo già il tuo numero. Il nostro team ti chiamerà. Per fare prima, scrivi su WhatsApp al 0734 782 203.",
+        dup: "Abbiamo già il tuo numero. Il nostro team ti chiamerà. Non serve chiamare né inviare di nuovo.",
         name: "Inserisci il tuo nome completo.", phone: "Inserisci un numero di telefono keniota valido, es. 0712 345 678.",
-        where: "Inserisci la tua contea e la tua città.", busy: "Stiamo ricevendo molte candidature. Riprova tra un'ora o scrivi su WhatsApp al 0734 782 203.",
-        fail: "Spiacenti, non è stato salvato. Riprova o scrivi su WhatsApp al 0734 782 203." }
+        where: "Inserisci la tua contea e la tua città.", busy: "Stiamo ricevendo molte candidature. Riprova tra un'ora.",
+        fail: "Spiacenti, non è stato salvato. Riprova, oppure scrivi a info@seabreezedata.co.ke." }
 };
 
 function reply(status, body) {

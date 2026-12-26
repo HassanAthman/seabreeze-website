@@ -61,7 +61,7 @@ th{width:38%;color:var(--muted);font-weight:600;font-size:13px}
 
 export async function onRequestGet({ params, env }) {
   const token = String(params.token || "");
-  const notFound = () => page(404, "Receipt not found", `<div class="rc"><h1>Receipt not found</h1><p>Please check the link, or WhatsApp us on 0734 782 203 and we will send it again.</p></div>`);
+  const notFound = () => page(404, "Receipt not found", `<div class="rc"><h1>Receipt not found</h1><p>Please check the link, or <a href="/support/#ask=RECEIPT">ask us here</a> and we will send it again.</p></div>`);
   if (!/^[A-Za-z0-9]{16}$/.test(token) || !env.DB) return notFound();
   const r = await env.DB.prepare("SELECT * FROM receipts WHERE token = ?").bind(token).first().catch(() => null);
   if (!r) return notFound();
@@ -107,7 +107,7 @@ export async function onRequestGet({ params, env }) {
   <div class="total"><span>Amount received</span><b>KES ${kes(r.amount)}</b></div>
   <div class="words">${esc(amountWords(r.amount))}</div>
   ${voided ? `<div class="stamp void">VOID</div><div class="words">${esc(r.void_reason || "")}</div>` : `<div class="stamp">PAID</div>`}
-  <p class="note">This receipt confirms a payment received by ${esc(co.name || "Seabreeze Data Ventures Ltd")}. It is not an ETR or eTIMS tax invoice. Questions: WhatsApp 0734 782 203. Thank you for choosing Seabreeze Data Ventures.</p>
+  <p class="note">This receipt confirms a payment received by ${esc(co.name || "Seabreeze Data Ventures Ltd")}. It is not an ETR or eTIMS tax invoice. Questions: seabreezedata.co.ke/help. Thank you for choosing Seabreeze Data Ventures.</p>
 </article>`;
   return page(200, `Receipt ${r.receipt_no}`, body);
 }

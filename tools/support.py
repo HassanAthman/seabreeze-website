@@ -12,7 +12,11 @@ import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://seabreezedata.co.ke"
-WA = "https://wa.me/254734782203"
+# Help is automatic first (Hassan 26 Dec 2026): a link to ASK opens the "Ask us" chat (public/chat.js)
+# on the page the visitor is on; ASK=<INTENT> starts on that question (functions/lib/chat-answers.js).
+# No page gives out a number to call or WhatsApp, except Contact, the safety guide and the legal pages.
+# 0734 782 203 is shown only for the SMS words, which the bot answers by itself.
+ASK = "/support/#ask"
 
 # ---------- icons (24x24 line icons, stroke = currentColor) ----------
 P = {
@@ -139,9 +143,9 @@ G["paid-no-internet"] = dict(
         ("SMS PAID to 0734 782 203", "We reply in seconds and tell you if your payment has arrived.", ico("chat")),
         ("Wait 30 minutes", "Most renewals show within a few minutes.", ico("clock")),
         ("Restart the router", 'Unplug it, wait 30 seconds, then plug it back in. <a href="../restart-router/">See how</a>', ico("power")),
-        ("Still off? Send us the M-Pesa message", "WhatsApp it to 0734 782 203 with your Airtel 5G number.", ico("chat")),
+        ("Still off? Send us the M-Pesa message", "Tap the button below. Our team gets it with your Airtel 5G number, so you do not need to call.", ico("chat")),
     ],
-    cta=("WhatsApp the M-Pesa message", "Hi Seabreeze, I paid but my internet is still off. Here is my M-Pesa message:"),
+    cta=("Still off? Get help now", "PAID"),
 )
 
 G["change-wifi-password"] = dict(
@@ -171,13 +175,12 @@ G["check-expiry"] = dict(
     summary="Type your Airtel 5G number and see your expiry date right away.",
     widget="expiry",
     steps=[
-        ("Open WhatsApp", "Start a chat with 0734 782 203.", ico("chat")),
-        ("Send your Airtel 5G number", "For example 0101234567.", chat([("me", "0101234567")])),
-        ("We reply with your expiry date", "And the amount to pay.",
-         chat([("me", "0101234567"), ("them", "Your plan ends on 12 December. Renew with KES 1,999 through Paybill 4129691.")])),
+        ("Open Messages on any phone", "No smartphone, app or internet needed.", ico("msg")),
+        ("Send EXPIRY to 0734 782 203", "Use the phone registered on your line.", sms([("me", "expiry")], who="0734 782 203")),
+        ("Get the answer in seconds", "The reply comes from CBriz Data.",
+         sms([("me", "expiry"), ("them", "Your Airtel 5G 0101234567 ends on 12 December. Renew with KES 1,999 through Paybill 4129691.")])),
     ],
-    cta=("Ask on WhatsApp", "Hi Seabreeze, when does my plan end? My Airtel 5G number is:"),
-    tip='No internet on this phone? SMS <b>EXPIRY</b> to 0734 782 203 for an instant answer. <a href="../sms-answers/">How it works</a>',
+    tip='<a href="../sms-answers/">More SMS words</a>',
 )
 
 G["slow-internet"] = dict(
@@ -189,7 +192,7 @@ G["slow-internet"] = dict(
         ("Check how many devices are on", "Many phones and TVs streaming at once share the speed.", ico("devices")),
         ("Check your data use", "After 1,000 GB in one plan, the speed drops to 2 Mbps until you renew.", ico("chart")),
     ],
-    cta=("Still slow? WhatsApp us", "Hi Seabreeze, my internet is slow. My Airtel 5G number is:"),
+    cta=("Still slow? Get help now", "SLOW"),
 )
 
 G["restart-router"] = dict(
@@ -213,7 +216,7 @@ G["no-internet"] = dict(
         ("Renew if it has ended", '<a href="../renew-paybill/">Pay through Paybill 4129691</a>.', ico("wallet")),
         ("Restart the router", '<a href="../restart-router/">See how</a>', ico("power")),
     ],
-    cta=("Still off? WhatsApp us", "Hi Seabreeze, I have no internet. My Airtel 5G number is:"),
+    cta=("Still off? Get help now", "NO_INTERNET"),
 )
 
 G["forgot-wifi-password"] = dict(
@@ -222,7 +225,7 @@ G["forgot-wifi-password"] = dict(
     steps=[
         ("Look at the label on the router", "If you never changed the password, it is printed there.", ico("tag")),
         ("Changed it before? Set a new one", 'Use a phone that is still connected and follow <a href="../change-wifi-password/">Change your WiFi name and password</a>.', ico("key")),
-        ("No device can connect? Call us", "Do not reset the router before talking to us.", ico("phone")),
+        ("No device can connect? Message us", 'Do not reset the router before we answer. <a href="/support/#ask=TEAM">Message our team</a>', ico("chat")),
     ],
 )
 
@@ -261,7 +264,7 @@ G["payment-questions"] = dict(
     qa=[
         ("Can I pay before my plan ends?", "Yes. Pay any time. Your new plan starts when the current one ends, so you never lose days."),
         ("Can I pay for someone else?", "Yes. Use their Airtel 5G line number as the account number. You can pay from any M-Pesa line."),
-        ("I used the wrong account number", "WhatsApp us on 0734 782 203 with the M-Pesa message and the correct Airtel 5G number. We move the payment to the right line."),
+        ("I used the wrong account number", '<a href="/support/#ask=TEAM">Send us the M-Pesa message here</a> with the correct Airtel 5G number. We move the payment to the right line.'),
         ("How much are the packages?", "PRICES"),
     ],
 )
@@ -326,11 +329,11 @@ def contact_block():
     return f'''<section class="hc-contact" id="contact-us">
   <div class="wrap">
     <h2>Still need help?</h2>
-    <p class="hc-sub">Talk to a person. We answer from 8am to 10pm, every day.</p>
+    <p class="hc-sub">Get your answer here in seconds, day or night. No need to call.</p>
     <div class="hc-ch">
-      <a class="ch ch-wa" href="{WA}?text=Hi%20Seabreeze%2C%20I%20need%20help%20with%20my%20Airtel%205G." target="_blank" rel="noopener">{icon("chat")}<b>WhatsApp</b><span>0734 782 203</span><i>Fastest</i></a>
-      <a class="ch" href="tel:+254782998842">{icon("phone")}<b>Call</b><span>0782 998 842</span></a>
-      <a class="ch" href="tel:+254734782203">{icon("phone")}<b>Call</b><span>0734 782 203</span></a>
+      <a class="ch ch-ask" href="{ASK}">{icon("chat")}<b>Ask us</b><span>Answers in seconds</span><i>Fastest</i></a>
+      <a class="ch" href="/support/sms-answers/">{icon("phone")}<b>By SMS</b><span>No internet needed</span></a>
+      <a class="ch" href="{ASK}=TEAM">{icon("user")}<b>Message our team</b><span>We get back to you</span></a>
       <a class="ch ch-mail" href="mailto:support@seabreezedata.co.ke">{icon("mail")}<b>Email</b><span>support@seabreezedata.co.ke</span></a>
     </div>
   </div>
@@ -367,7 +370,7 @@ def hub():
       <input id="hcq" type="search" placeholder="Search, for example WiFi password" autocomplete="off" aria-controls="hcres">
       <div class="hc-res" id="hcres" role="listbox" hidden></div>
     </form>
-    <p class="hc-none" id="hcnone" hidden>No guide found. WhatsApp us on 0734 782 203 and we will help.</p>
+    <p class="hc-none" id="hcnone" hidden>No guide found. <a href="/support/#ask">Ask us here</a> and get an answer now.</p>
     <div class="hc-chips"><span>Popular:</span>{chips}</div>
   </div>
 </section>
@@ -424,7 +427,7 @@ def expiry_widget():
       <p class="hint" style="margin:0">We only show the date your plan ends. Your name and payments are never shown here.</p>
     </form>
     <div class="xc-chat" id="xcChat" role="log" aria-live="polite" hidden></div>
-    <h2 class="xc-or">Or ask us on WhatsApp</h2>'''
+    <h2 class="xc-or">Or ask by SMS</h2>'''
 
 def widget(kind):
     if kind == "expiry":
@@ -453,7 +456,7 @@ def widget(kind):
           <div data-info="label" hidden><h3>2. Label</h3><p>Shows the default WiFi name and password. If you never changed your password, use this one.</p></div>
           <div data-info="power" hidden><h3>3. Power socket</h3><p>Use only the charger that came with the router. To restart, unplug here for 30 seconds.</p></div>
           <div data-info="lan" hidden><h3>4. Network (LAN) ports</h3><p>Connect a TV, computer or CCTV recorder with a cable for the steadiest connection.</p></div>
-          <div data-info="reset" hidden><h3>5. Reset hole</h3><p>Do not press it. A reset deletes your WiFi name, password and settings. Call us first.</p></div>
+          <div data-info="reset" hidden><h3>5. Reset hole</h3><p>Do not press it. A reset deletes your WiFi name, password and settings. Ask us first.</p></div>
         </div>
         <ol class="r3-steps" id="r3Steps" hidden>
           <li>Unplug the power cable from the back of the router.</li>
@@ -489,13 +492,13 @@ def guide(slug):
     if g.get("tip"):
         parts.append(f'<p class="g-tip">{g["tip"]}</p>')
     if g.get("cta"):
-        label, msg = g["cta"]
-        parts.append(f'<a class="btn btn-sun g-cta" href="{WA}?text={msg.replace(" ", "%20").replace(",", "%2C").replace(":", "%3A").replace("?", "%3F")}" target="_blank" rel="noopener">{label}</a>')
+        label, intent = g["cta"]
+        parts.append(f'<a class="btn btn-sun g-cta" href="{ASK}={intent}">{label}</a>')
     parts.append(f'''<div class="helpful" data-guide="{slug}">
         <b>Was this helpful?</b>
         <div class="hf-btns"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div>
         <p class="hf-yes" hidden>Thank you! Glad it worked.</p>
-        <p class="hf-no" hidden>Sorry about that. <a href="{WA}?text=Hi%20Seabreeze%2C%20I%20need%20help%20with%20my%20Airtel%205G." target="_blank" rel="noopener">WhatsApp us on 0734 782 203</a> and a person will help you.</p>
+        <p class="hf-no" hidden>Sorry about that. <a href="{ASK}=TEAM">Tell us what is wrong</a> and our team will help you.</p>
       </div>''')
     topic = g["topic"]
     related = [s for s in next(t[3] for t in TOPICS if t[0] == topic) if s != slug]
@@ -516,7 +519,7 @@ def guide(slug):
     </article>
     <aside class="g-side">
       <div class="g-box"><b>Related guides</b>{rel}<a class="rel rel-all" href="/support/">{icon("arrow", "ic go")}<span>All help topics</span></a></div>
-      <div class="g-box g-talk"><b>Need a person?</b><p>WhatsApp 0734 782 203 or call 0782 998 842.</p><a class="btn btn-sun btn-sm" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div>
+      <div class="g-box g-talk"><b>Still stuck?</b><p>Ask here and get an answer now. Our team follows up the rest.</p><a class="btn btn-sun btn-sm" href="{ASK}">Ask us</a></div>
     </aside>
   </div>
 </section>
