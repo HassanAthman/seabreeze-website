@@ -110,6 +110,22 @@ def sms_band():
 def ico(name):
     return f'<div class="st-ico">{icon(name)}</div>'
 
+# Back of the indoor router: the outdoor unit's cable goes in port 1, marked WAN (Hassan, 26 Dec 2026).
+def _wan_port():
+    def port(x, label, on=False):
+        c = "var(--sun)" if on else "var(--muted)"
+        return (f'<text x="{x+21}" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="{"var(--ink)" if on else c}">{label}</text>'
+                f'<g opacity="{1 if on else .6}"><rect x="{x}" y="100" width="42" height="34" rx="4" fill="var(--surface)" stroke="{c}" stroke-width="{3.5 if on else 2}"/>'
+                f'<path d="M{x+9} 126v-11h6v-5h12v5h6v11z" fill="{c}" opacity=".35"/></g>')
+    ant = "".join(f'<rect x="{x}" y="14" width="20" height="64" rx="6" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>' for x in (100, 270))
+    return ('<svg class="wan-port" viewBox="0 0 320 210" width="100%" style="max-width:300px" aria-hidden="true" translate="no" font-family="inherit">'
+            f'{ant}<rect x="8" y="72" width="304" height="82" rx="14" fill="var(--bg)" stroke="var(--muted)" stroke-width="2"/>'
+            + port(28, "1 WAN", True) + port(84, "2") + port(194, "3") + port(250, "4") +
+            '<path d="M49 208v-60" stroke="var(--sun)" stroke-width="10" stroke-linecap="round"/>'
+            '<rect x="37" y="112" width="24" height="40" rx="5" fill="var(--sun)"/>'
+            '<path d="M43 120h12M43 127h12" stroke="var(--sun-ink)" stroke-width="2" opacity=".5"/></svg>')
+WAN_PORT = _wan_port()
+
 BTN = '<span class="mk-btn">{}</span>'
 FIELD = '<label>{}</label><div class="mk-in{}">{}</div>'
 TOG = '<div class="mk-tog"><span>Optimize</span><i class="on"></i></div>'
@@ -212,7 +228,7 @@ G["no-internet"] = dict(
     summary="Find out if it is the power, your plan or the router.",
     steps=[
         ("Look at the router lights", "No lights? Check the power cable and try another socket.", ico("lights")),
-        ("Check the cable from the outdoor unit", "Only if you have a unit outside. Its cable goes into the back of the indoor router. Push it in firmly. If someone moved it to another port, put it back where it was.", ico("plug")),
+        ("Check the cable from the outdoor unit", "Only if you have a unit outside. At the back of the indoor router, its cable must always be in port 1, marked WAN. Push it in firmly.", ico("plug"), WAN_PORT),
         ("Check if your plan has ended", '<a href="../check-expiry/">Check your expiry date</a> with your 5G number.', ico("clock")),
         ("Renew if it has ended", '<a href="../renew-paybill/">Pay through Paybill 4129691</a>.', ico("wallet")),
         ("Restart the router", '<a href="../restart-router/">See how</a>', ico("power")),
@@ -477,8 +493,8 @@ def guide(slug):
         parts.append(widget(g["widget"]))
     if g.get("steps"):
         lis = []
-        for i, (act, det, vis) in enumerate(g["steps"], 1):
-            d = f'<p>{det}</p>' if det else ""
+        for i, (act, det, vis, *fig) in enumerate(g["steps"], 1):
+            d = (f'<p>{det}</p>' if det else "") + "".join(fig)
             lis.append(f'<li class="gs"><div class="gs-txt"><span class="gs-n">{i}</span><div><h3>{act}</h3>{d}</div></div><div class="gs-vis">{vis}</div></li>')
         parts.append(f'<ol class="gsteps{" gsteps-ico" if all(s[2].startswith("<div class=\"st-ico") for s in g["steps"]) else ""}">{"".join(lis)}</ol>')
     if g.get("words"):
@@ -557,7 +573,7 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "HowTo" if g.get("steps") else "WebPage", "name": g["title"],
               "description": g["summary"], "url": f"{SITE}/support/{slug}/"}
         if g.get("steps"):
-            ld["step"] = [{"@type": "HowToStep", "text": a} for a, _d, _v in g["steps"]]
+            ld["step"] = [{"@type": "HowToStep", "text": a} for a, *_ in g["steps"]]
         scripts = '\n<script src="/support.js" defer></script>' + ('\n<script src="/expiry.js" defer></script>' if g.get("widget") == "expiry"
             else '\n<script src="/guide3d.js" defer></script>' if g.get("widget") else "")
         out = PUB / "support" / slug / "index.html"
