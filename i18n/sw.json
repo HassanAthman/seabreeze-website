@@ -955,6 +955,8 @@
  "No internet at all": "Hakuna intaneti kabisa",
  "Look at the router lights": "Angalia taa za router",
  "No lights? Check the power cable and try another socket.": "Hakuna taa? Angalia waya wa umeme na ujaribu soketi nyingine.",
+ "Check the cable from the outdoor unit": "Angalia waya wa kifaa cha nje",
+ "Only if you have a unit outside. Its cable goes into the back of the indoor router. Push it in firmly. If someone moved it to another port, put it back where it was.": "Ikiwa tu una kifaa cha nje. Waya wake unaingia nyuma ya router ya ndani. Usukume uingie vizuri. Kama mtu aliuhamisha hadi tundu lingine, urudishe ulipokuwa.",
  "Check if your plan has ended": "Angalia kama kifurushi kimeisha",
  "<a href=\"../check-expiry/\">Ask us your expiry date</a> on WhatsApp.": "<a href=\"../check-expiry/\">Tuulize tarehe yako ya mwisho</a> kwa WhatsApp.",
  "Renew if it has ended": "Lipia kama kimeisha",

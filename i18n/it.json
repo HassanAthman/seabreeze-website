@@ -955,6 +955,8 @@
  "No internet at all": "Nessuna connessione",
  "Look at the router lights": "Guarda le luci del router",
  "No lights? Check the power cable and try another socket.": "Nessuna luce? Controlla il cavo e prova un'altra presa.",
+ "Check the cable from the outdoor unit": "Controlla il cavo dell'unità esterna",
+ "Only if you have a unit outside. Its cable goes into the back of the indoor router. Push it in firmly. If someone moved it to another port, put it back where it was.": "Solo se hai un'unità esterna. Il suo cavo entra nel retro del router interno. Spingilo bene. Se qualcuno lo ha spostato in un'altra porta, rimettilo dov'era.",
  "Check if your plan has ended": "Controlla se il piano è scaduto",
  "<a href=\"../check-expiry/\">Ask us your expiry date</a> on WhatsApp.": "<a href=\"../check-expiry/\">Chiedici la data di scadenza</a> su WhatsApp.",
  "Renew if it has ended": "Rinnova se è scaduto",

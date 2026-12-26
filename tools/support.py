@@ -212,6 +212,7 @@ G["no-internet"] = dict(
     summary="Find out if it is the power, your plan or the router.",
     steps=[
         ("Look at the router lights", "No lights? Check the power cable and try another socket.", ico("lights")),
+        ("Check the cable from the outdoor unit", "Only if you have a unit outside. Its cable goes into the back of the indoor router. Push it in firmly. If someone moved it to another port, put it back where it was.", ico("plug")),
         ("Check if your plan has ended", '<a href="../check-expiry/">Check your expiry date</a> with your 5G number.', ico("clock")),
         ("Renew if it has ended", '<a href="../renew-paybill/">Pay through Paybill 4129691</a>.', ico("wallet")),
         ("Restart the router", '<a href="../restart-router/">See how</a>', ico("power")),
