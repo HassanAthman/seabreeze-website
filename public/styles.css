@@ -107,7 +107,7 @@ ol.steps small{color:var(--muted);font-size:.9rem}
 /* USSD notice */
 .ussd{background:var(--surface);border-block:1px solid var(--line)}
 .ussd .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
-.ussd .code{font:700 clamp(2.6rem,9vw,4.2rem) var(--mono);color:var(--muted);text-decoration:line-through;text-decoration-color:var(--sun);text-decoration-thickness:5px}
+.ussd .code{font:700 clamp(2.6rem,9vw,4.2rem) var(--mono);color:var(--ink)}
 .ussd p{color:var(--muted);margin-top:10px;max-width:40em}
 @media (max-width:640px){.ussd .wrap{grid-template-columns:1fr;gap:8px}}
 
