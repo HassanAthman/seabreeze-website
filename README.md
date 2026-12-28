@@ -51,6 +51,7 @@ All page addresses (canonical links, sitemap, share links, Google data) use `htt
 - New connections (Hassan, 21 Dec 2026): the client pays Airtel directly through Airtel's payment link, never Paybill 4129691, and Airtel sets the amount, so the site quotes no new-connection amount or connection fee. Flow: details (email required, ours if none; phone must be Airtel, or on WhatsApp with internet so Airtel can send the OTP there) > we start the Airtel request > OTP to us within a minute > payment link (paying number, then PIN) > installer on the ticket > signal check, second OTP, original ID > 5G number > happy code only if satisfied, else Airtel reverses the payment > client sends us the 5G number. Shown on /get-airtel-5g/, the home page FAQ, Lipa Mdogo Mdogo FAQ, area pages and `tools/support.py`.
 - Package prices: home page, town pages and the Google data in each page's head.
 - Contact numbers: WhatsApp Business 0782 998 842, office 0782 998 842.
+- Safaricom line 0720 499 691 (Hassan, 28 Dec 2026): it is an official Seabreeze number, for clients who can only call Safaricom cheaply. Wherever a page lists our numbers (Contact, the safety guide, the legal pages, the new-connection steps), 0720 499 691 is listed too.
 
 ## Artwork
 

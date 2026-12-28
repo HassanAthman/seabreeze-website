@@ -305,7 +305,7 @@ G["stay-safe"] = dict(
         ("M-Pesa shows SEABREEZE DATA VENTURES", "Check the name before you enter your PIN. Any other name: do not pay.", ico("check")),
         ("Our SMS come from CBriz Data", "CBriz Data is the SMS name of Seabreeze Data Ventures Ltd, an authorised Airtel partner.", ico("msg")),
         ("Never pay an installer in cash", "Airtel installation is paid through Airtel.", ico("cash")),
-        ("Our only numbers", "0782 998 842 and 0734 782 203.", ico("phone")),
+        ("Our only numbers", "0782 998 842, 0734 782 203 and Safaricom 0720 499 691.", ico("phone")),
     ],
     tip='Not sure yet? Start with KES 500 through <a href="../lipa-mdogo-mdogo/">Lipa Mdogo Mdogo</a> and see our SMS confirm it. You can also <a href="https://g.page/r/CdZAXhoetNPQECE/review" target="_blank" rel="noopener">find us on Google</a>.',
 )
